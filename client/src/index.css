@@ -192,3 +192,18 @@ img { display: block; max-width: 100%; }
 .upload-box { padding: 11px 12px 12px; border: 1px dashed var(--line); background: #fffaf4; }
 .upload-box input[type="file"] { padding: 7px; border-style: dashed; background: transparent; font-size: 11px; }
 .upload-message { display: block; margin-top: 6px; color: var(--terracotta-dark); font-size: 10px; font-weight: 400; }
+
+.class-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.class-category { display: inline-block; padding: 2px 6px; background: #efe1d6; color: var(--terracotta-dark); font-size: 9px; font-weight: 700; letter-spacing: .04em; }
+.class-subtitle { display: block; margin: 5px 0 0; color: var(--terracotta-dark); font-family: var(--sans); font-size: 12px; font-variant-numeric: lining-nums; line-height: 1.35; }
+.tag-field { margin: 16px 0 0; padding: 0; border: 0; }
+.tag-field legend { padding: 0; color: var(--muted); font-size: 11px; font-weight: 600; }
+.tag-field legend small { margin-left: 5px; color: #a69a8e; font-size: 9px; font-weight: 400; }
+.tag-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.tag-options button { padding: 7px 10px; border: 1px solid var(--line); background: #fffefa; color: var(--muted); font-size: 11px; }
+.tag-options button.selected { border-color: var(--terracotta); background: var(--terracotta); color: white; }
+.drag-help { display: block; margin-top: 6px; color: var(--muted); font-size: 10px; font-weight: 400; }
+.admin-class-row { grid-template-columns: 18px 56px 1fr auto; cursor: grab; }
+.admin-class-row:active { cursor: grabbing; }
+.admin-class-row.dragging { opacity: .45; background: #f5e7dc; }
+.drag-handle { display: grid; place-items: center; color: #b4a69a; }
