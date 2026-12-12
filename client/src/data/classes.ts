@@ -1,0 +1,45 @@
+export type ClassSegment = "취미" | "키즈" | "단체" | "기념일";
+
+export type ClassItem = {
+  id: string;
+  title: string;
+  segment: ClassSegment;
+  description: string;
+  duration: string;
+  age: string;
+  price: string;
+  images: string[];
+};
+
+const imageBase = "/manus-storage/public/async-images/I4EMbTip98eikA3BgBNczC";
+
+export const defaultClasses: ClassItem[] = [
+  { id: "madeleine", title: "퇴근 후 마들렌", segment: "취미", description: "레몬 제스트와 발효 버터로 겉은 바삭하고 속은 촉촉한 마들렌을 구워요.", duration: "2시간 30분", age: "15세 이상", price: "78,000원", images: [`${imageBase}/image-2.webp`, `${imageBase}/image-4.webp`, `${imageBase}/image-1.webp`] },
+  { id: "sourdough", title: "시그니처 사워도우", segment: "취미", description: "나만의 르방을 만들고, 매일의 온도에 맞춰 천천히 빵을 완성해요.", duration: "3주 · 2회", age: "15세 이상", price: "248,000원", images: [`${imageBase}/image-3.webp`, `${imageBase}/image-1.webp`, `${imageBase}/image-2.webp`] },
+  { id: "tart", title: "계절 과일 타르트", segment: "기념일", description: "바삭한 사블레 타르트 위에 제철 과일과 가벼운 크림을 올려요.", duration: "3시간", age: "15세 이상", price: "96,000원", images: [`${imageBase}/image-4.webp`, `${imageBase}/image-2.webp`, `${imageBase}/image-3.webp`] },
+  { id: "sable", title: "프렌치 버터 사블레", segment: "취미", description: "소금 한 꼬집과 좋은 버터로 바삭한 사블레를 만들고 아이싱해요.", duration: "2시간", age: "15세 이상", price: "68,000원", images: [`${imageBase}/image-2.webp`, `${imageBase}/image-3.webp`] },
+  { id: "gift", title: "구움과자 선물 상자", segment: "기념일", description: "마들렌, 휘낭시에, 쿠키를 하나의 상자에 담는 작은 베이킹 파티.", duration: "3시간", age: "15세 이상", price: "92,000원", images: [`${imageBase}/image-4.webp`, `${imageBase}/image-1.webp`] },
+  { id: "brioche", title: "주말 브리오슈", segment: "취미", description: "풍성한 버터 향과 부드러운 결을 가진 브리오슈를 함께 구워요.", duration: "4주 · 4회", age: "15세 이상", price: "320,000원", images: [`${imageBase}/image-3.webp`, `${imageBase}/image-4.webp`] },
+];
+
+const STORAGE_KEY = "oven-and-crumb-classes";
+
+export function loadClasses(): ClassItem[] {
+  if (typeof window === "undefined") return defaultClasses;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (!saved) return defaultClasses;
+    const parsed = JSON.parse(saved) as ClassItem[];
+    return Array.isArray(parsed) ? parsed : defaultClasses;
+  } catch {
+    return defaultClasses;
+  }
+}
+
+export function saveClasses(classes: ClassItem[]) {
+  if (typeof window !== "undefined") window.localStorage.setItem(STORAGE_KEY, JSON.stringify(classes));
+}
+
+export function newClassId() {
+  return `class-${Date.now()}`;
+}
