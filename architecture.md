@@ -1,7 +1,7 @@
 # 오븐앤크럼 웹사이트 아키텍처 & 디자인
 
 ## Architecture
-React 19 + TypeScript + Vite 기반의 공개 메뉴 페이지와 관리자 페이지다. Wouter의 `/` route에서 수업 품목을 렌더링하고 `/admin` route에서 CRUD 입력폼을 제공한다. `client/src/data/classes.ts`가 타입, 기본 데이터, localStorage 저장 로직을 담당한다. 서버·데이터베이스·인증 없이 공개 이미지와 mailto 문의 링크만 사용한다. 각 항목의 `images` 배열은 카드 왼쪽의 가로 스크롤 갤러리로 렌더링된다.
+React 19 + TypeScript + Vite 기반의 공개 메뉴 페이지와 관리자 페이지다. Wouter의 `/` route에서 수업 품목을 렌더링하고 `/admin` route에서 CRUD 입력폼을 제공한다. `client/src/data/classes.ts`가 타입, 기본 데이터, 소제목, localStorage 저장 로직을 담당한다. 서버·데이터베이스·인증 없이 공개 이미지와 mailto 문의 링크만 사용한다. 각 항목의 `images` 배열은 카드 왼쪽의 가로 스크롤 갤러리로 렌더링되며, 관리자에서는 주소 입력 또는 `FileReader`를 통한 이미지 파일 선택을 지원한다.
 
 ## Design direction
 현대적인 아티장 베이커리 에디토리얼을 유지하되, 사용자가 요청한 대로 수업 품목 정보가 중심이 되도록 장식 섹션을 모두 제거했다. 크림색 바탕 위에 동일한 비율의 카드가 세로로 쌓이고, 카드마다 왼쪽 사진과 오른쪽 정보가 한눈에 읽힌다.

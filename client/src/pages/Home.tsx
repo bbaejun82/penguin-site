@@ -63,7 +63,7 @@ export default function Home() {
                 <span className="photo-count" aria-hidden="true">{item.images.length} PHOTOS</span>
               </div>
               <div className="class-info">
-                <div className="class-title-row"><div><span className="class-category">{item.segment}</span><h2>{item.title}</h2></div><span className="class-price">{item.price}</span></div>
+                <div className="class-title-row"><div><span className="class-category">{item.segment}</span><h2>{item.title}</h2>{item.subtitle && <p className="class-subtitle">{item.subtitle}</p>}</div><span className="class-price">{item.price}</span></div>
                 <div className="class-facts"><span><Clock3 size={15} />소요 시간 <strong>{item.duration}</strong></span><span><Users size={15} />권장 연령 <strong>{item.age}</strong></span></div>
                 <p className="class-description">{item.description}</p>
                 <a className="class-inquiry" href={`mailto:hello@ovenandcrumb.kr?subject=${encodeURIComponent(`${item.title} 수업 문의`)}`}>이 수업 문의하기 <ArrowUpRight size={15} /></a>

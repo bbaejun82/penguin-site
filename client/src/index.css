@@ -186,3 +186,9 @@ img { display: block; max-width: 100%; }
 }
 
 .storage-note { display: inline-block; margin-top: 13px; padding: 5px 8px; background: #efe2d7; color: var(--terracotta-dark); font-size: 10px; }
+
+.class-subtitle { margin: 5px 0 0; color: var(--terracotta-dark); font-size: 12px; line-height: 1.35; }
+.field-help { margin-left: 5px; color: #a69a8e; font-size: 9px; font-weight: 400; }
+.upload-box { padding: 11px 12px 12px; border: 1px dashed var(--line); background: #fffaf4; }
+.upload-box input[type="file"] { padding: 7px; border-style: dashed; background: transparent; font-size: 11px; }
+.upload-message { display: block; margin-top: 6px; color: var(--terracotta-dark); font-size: 10px; font-weight: 400; }
