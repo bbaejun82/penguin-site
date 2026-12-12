@@ -37,8 +37,15 @@ export function loadClasses(): ClassItem[] {
   }
 }
 
-export function saveClasses(classes: ClassItem[]) {
-  if (typeof window !== "undefined") window.localStorage.setItem(STORAGE_KEY, JSON.stringify(classes));
+export function saveClasses(classes: ClassItem[]): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(classes));
+    return true;
+  } catch (error) {
+    if (error instanceof DOMException && (error.name === "QuotaExceededError" || error.code === 22)) return false;
+    throw error;
+  }
 }
 
 export function newClassId() {

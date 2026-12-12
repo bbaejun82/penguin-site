@@ -26,14 +26,42 @@ export default function Admin() {
     if (!form.title.trim() || !form.description.trim()) return;
     const nextItem: ClassItem = { id: editingId ?? newClassId(), title: form.title.trim(), subtitle: form.subtitle.trim(), segment: form.segment, duration: form.duration.trim() || "별도 문의", age: form.age.trim() || "전 연령", price: form.price.trim() || "별도 문의", description: form.description.trim(), images: form.images.split("\n").map((image) => image.trim()).filter(Boolean) };
     const nextClasses = editingId ? classes.map((item) => item.id === editingId ? nextItem : item) : [...classes, nextItem];
-    setClasses(nextClasses); saveClasses(nextClasses); setEditingId(nextItem.id); setForm(toForm(nextItem)); setSavedMessage("저장했어요. 메인 메뉴에 바로 반영됩니다.");
+    const saved = saveClasses(nextClasses);
+    setClasses(nextClasses);
+    if (!saved) {
+      setSavedMessage("저장 공간이 부족해요. 사진을 줄이거나 일부 사진을 삭제한 뒤 다시 저장해주세요.");
+      return;
+    }
+    setEditingId(nextItem.id); setForm(toForm(nextItem)); setSavedMessage("저장했어요. 메인 메뉴에 바로 반영됩니다.");
   };
+
+  const compressImage = (file: File) => new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = reject;
+      image.onload = () => {
+        const maxSize = 1200;
+        const scale = Math.min(1, maxSize / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const context = canvas.getContext("2d");
+        if (!context) return reject(new Error("Canvas unavailable"));
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/webp", 0.68));
+      };
+      image.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
 
   const handleImageUpload = (files: FileList | null) => {
     if (!files?.length) return;
     const selectedFiles = Array.from(files).filter((file) => file.type.startsWith("image/"));
     if (!selectedFiles.length) return;
-    Promise.all(selectedFiles.map((file) => new Promise<string>((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = reject; reader.readAsDataURL(file); }))).then((images) => {
+    Promise.all(selectedFiles.map(compressImage)).then((images) => {
       updateForm("images", [form.images, ...images].filter(Boolean).join("\n"));
       setUploadMessage(`${images.length}장의 사진을 추가했어요. 저장 버튼을 눌러 반영하세요.`);
     }).catch(() => setUploadMessage("사진을 읽지 못했어요. 다시 시도해주세요."));
