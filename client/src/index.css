@@ -254,3 +254,5 @@ img { display: block; max-width: 100%; }
 .location-details a { color: var(--terracotta-dark); }
 .site-editor { margin-bottom: 22px; }
 @media (max-width: 720px) { .site-nav { gap: 9px; } .site-nav a { font-size: 10px; } .header-contact { display: none; } .rental-intro { display: block; } .rental-intro .header-contact { display: inline-flex; margin-top: 17px; } .rental-gallery { grid-template-columns: 1fr; } .rental-gallery figure, .rental-gallery figure:first-child { grid-row: auto; min-height: 240px; } .rental-option-grid { grid-template-columns: 1fr; } .location-grid { grid-template-columns: 1fr; gap: 15px; } .location-map { min-height: 300px; } .location-info { padding-top: 20px; } .location-info h2 { font-size: 36px; } }
+
+.brand-logo-image { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
