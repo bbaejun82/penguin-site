@@ -38,7 +38,7 @@ export default function Admin() {
   const resetClasses = () => { if (!window.confirm("샘플 수업으로 되돌릴까요? 현재 입력한 내용은 사라집니다.")) return; window.localStorage.removeItem("oven-and-crumb-classes"); setClasses(loadClasses()); startNew(); };
 
   return <div className="admin-page">
-    <header className="admin-header"><div className="page-container admin-header-inner"><a className="admin-back" href="/"><ArrowLeft size={16} /> 메인 메뉴</a><span className="admin-title">ADMIN · CLASS MENU</span><a className="admin-brand" href="/">oven & crumb</a></div></header>
+    <header className="admin-header"><div className="page-container admin-header-inner"><a className="admin-back" href="/"><ArrowLeft size={16} /> 메인 메뉴</a><span className="admin-title">ADMIN · CLASS MENU</span><a className="admin-brand" href="/">펭귄키친</a></div></header>
     <main className="page-container admin-layout">
       <section className="admin-intro"><p className="heading-kicker">CLASS MENU MANAGER</p><h1>수업 품목 관리</h1><p>수업을 추가하거나 기존 내용을 수정해보세요.<br />저장하면 메인 메뉴에 바로 반영됩니다.</p><small className="storage-note">현재 브라우저에 저장되는 관리자 화면입니다.</small></section>
       <div className="admin-grid">

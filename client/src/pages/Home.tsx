@@ -5,7 +5,7 @@ import { ClassSegment, loadClasses } from "@/data/classes";
 const filters: ("전체" | ClassSegment)[] = ["전체", "취미", "키즈", "단체", "기념일"];
 
 function BrandMark() {
-  return <a className="brand-mark" href="#top" aria-label="오븐앤크럼 홈으로 이동"><span className="brand-icon" aria-hidden="true"><span /><span /><span /></span><span className="brand-copy"><strong>oven & crumb</strong><small>BAKING ATELIER</small></span></a>;
+  return <a className="brand-mark" href="#top" aria-label="펭귄키친 홈으로 이동"><span className="brand-icon" aria-hidden="true"><span /><span /><span /></span><span className="brand-copy"><strong>펭귄키친</strong><small>PENGUIN KITCHEN</small></span></a>;
 }
 
 export default function Home() {
