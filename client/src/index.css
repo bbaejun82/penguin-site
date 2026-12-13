@@ -276,3 +276,5 @@ img { display: block; max-width: 100%; }
 .kakao-link:hover { background: #e1c900; color: #3b281f; }
 .header-contact-group { display: flex; align-items: center; gap: 12px; }
 @media (max-width: 720px) { .contact-links { gap: 3px; } .contact-link { padding: 7px 6px; font-size: 9px; } .header-contact-group .admin-link { display: none; } }
+.contact-link.unconfigured { border-style: dashed; background: transparent; color: var(--muted); }
+.contact-link.unconfigured:hover { border-color: var(--terracotta); background: #fff8f0; color: var(--terracotta-dark); }
