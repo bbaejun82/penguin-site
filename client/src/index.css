@@ -278,3 +278,23 @@ img { display: block; max-width: 100%; }
 @media (max-width: 720px) { .contact-links { gap: 3px; } .contact-link { padding: 7px 6px; font-size: 9px; } .header-contact-group .admin-link { display: none; } }
 .contact-link.unconfigured { border-style: dashed; background: transparent; color: var(--muted); }
 .contact-link.unconfigured:hover { border-color: var(--terracotta); background: #fff8f0; color: var(--terracotta-dark); }
+
+html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
+/* Some mobile browsers request a desktop viewport when desktop-site mode is enabled. */
+@media (pointer: coarse) and (max-width: 1024px) {
+  .page-container { width: calc(100% - 36px); }
+  .header-inner { height: 76px; }
+  .header-contact { display: none; }
+  .class-item { grid-template-columns: 1fr; }
+  .class-photo { min-height: 155px; height: 155px; }
+  .class-info { padding: 18px 18px 17px; }
+  .class-info h2 { font-size: 34px; }
+  .catalog-tools { display: block; padding: 10px 0 12px; }
+  .filter-tabs { margin-bottom: 10px; }
+  .catalog-search { width: 100%; }
+  .rental-gallery { grid-template-columns: 1fr; }
+  .rental-gallery figure, .rental-gallery figure:first-child { grid-row: auto; min-height: 240px; }
+  .rental-option-grid { grid-template-columns: 1fr; }
+  .location-grid { grid-template-columns: 1fr; gap: 15px; }
+  .location-map { min-height: 300px; }
+}
