@@ -10,6 +10,7 @@ export type ClassItem = {
   age: string;
   price: string;
   images: string[];
+  badge?: "추천" | "인기";
 };
 
 const imageBase = "/manus-storage/public/async-images/I4EMbTip98eikA3BgBNczC";
@@ -30,7 +31,8 @@ function normalizeClasses(items: unknown[]): ClassItem[] {
   return items.map((item) => {
     const value = item as Partial<ClassItem> & { segment?: ClassSegment };
     const tags = Array.isArray(value.tags) && value.tags.length ? value.tags.filter((tag): tag is ClassSegment => allSegments.includes(tag)) : value.segment && allSegments.includes(value.segment) ? [value.segment] : ["취미"];
-    return { ...value, tags, images: Array.isArray(value.images) ? value.images : [] } as ClassItem;
+    const badge = value.badge === "추천" || value.badge === "인기" ? value.badge : undefined;
+    return { ...value, tags, images: Array.isArray(value.images) ? value.images : [], badge } as ClassItem;
   });
 }
 
