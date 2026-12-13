@@ -209,3 +209,48 @@ img { display: block; max-width: 100%; }
 .admin-class-row:active { cursor: grabbing; }
 .admin-class-row.dragging { opacity: .45; background: #f5e7dc; }
 .drag-handle { display: grid; place-items: center; color: #b4a69a; }
+
+/* Shared navigation and editable content pages */
+.site-nav { display: flex; align-items: center; gap: 17px; }
+.site-nav a { color: var(--muted); font-size: 11px; font-weight: 700; }
+.site-nav a:hover, .site-nav a.active { color: var(--terracotta-dark); }
+.text-brand { display: flex; flex-direction: column; line-height: 1; }
+.text-brand strong { font-family: "Noto Serif KR", var(--serif); font-size: 20px; }
+.text-brand small { margin-top: 5px; color: var(--muted); font-size: 7px; letter-spacing: .15em; }
+.content-page { min-height: 100vh; }
+.content-heading { padding-bottom: 34px; }
+.rental-intro { display: flex; align-items: end; justify-content: space-between; gap: 28px; padding: 24px 0 29px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rental-intro p { max-width: 620px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.rental-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 13px 0 52px; }
+.rental-gallery figure { position: relative; min-height: 290px; margin: 0; overflow: hidden; background: #dfc7b2; }
+.rental-gallery figure:first-child { grid-row: span 2; min-height: 592px; }
+.rental-gallery img { width: 100%; height: 100%; min-height: inherit; object-fit: cover; transition: transform .5s ease; }
+.rental-gallery figure:hover img { transform: scale(1.03); }
+.rental-gallery figcaption { position: absolute; right: 13px; bottom: 10px; color: white; font-family: var(--serif); font-size: 18px; text-shadow: 0 1px 5px #4b2e22; }
+.section-mini-title { color: var(--terracotta); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.rental-options { padding: 28px 0 76px; border-top: 1px solid var(--line); }
+.rental-option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; }
+.rental-option { display: flex; flex-direction: column; gap: 6px; padding: 21px; border: 1px solid var(--line); background: var(--paper); }
+.rental-option svg { color: var(--terracotta); }
+.rental-option strong { font-family: var(--serif); font-size: 26px; }
+.rental-option span { color: var(--muted); font-size: 11px; }
+.location-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; padding: 17px 0 82px; }
+.location-map { position: relative; min-height: 440px; overflow: hidden; background: #e5d4c4; }
+.map-road { position: absolute; background: rgba(255,255,255,.7); transform: rotate(-28deg); }
+.road-a { width: 150%; height: 48px; top: 42%; left: -20%; }
+.road-b { width: 130%; height: 30px; top: 61%; left: -10%; transform: rotate(31deg); }
+.map-pin { position: absolute; top: 48%; left: 52%; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50% 50% 50% 5px; background: var(--terracotta); color: white; transform: rotate(-45deg); box-shadow: 0 8px 14px rgba(79,42,25,.2); }
+.map-pin svg { transform: rotate(45deg); }
+.map-place { position: absolute; right: 21px; bottom: 18px; display: flex; flex-direction: column; padding: 9px 12px; background: rgba(255,253,249,.88); font-family: var(--serif); font-size: 19px; }
+.map-place small { color: var(--terracotta); font-family: var(--sans); font-size: 7px; letter-spacing: .14em; }
+.location-info { padding: 31px 0; }
+.location-info h2 { margin: 18px 0 13px; font-family: var(--serif); font-size: 40px; font-weight: 500; line-height: 1.05; }
+.location-info h2 em { color: var(--terracotta); font-style: normal; }
+.location-info > p { margin: 0 0 28px; color: var(--muted); font-size: 13px; }
+.location-details { display: grid; gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); }
+.location-details > div { display: flex; gap: 11px; color: var(--terracotta); }
+.location-details span { display: flex; flex-direction: column; color: var(--ink); font-size: 12px; }
+.location-details small { margin-bottom: 3px; color: var(--muted); font-size: 9px; }
+.location-details a { color: var(--terracotta-dark); }
+.site-editor { margin-bottom: 22px; }
+@media (max-width: 720px) { .site-nav { gap: 9px; } .site-nav a { font-size: 10px; } .header-contact { display: none; } .rental-intro { display: block; } .rental-intro .header-contact { display: inline-flex; margin-top: 17px; } .rental-gallery { grid-template-columns: 1fr; } .rental-gallery figure, .rental-gallery figure:first-child { grid-row: auto; min-height: 240px; } .rental-option-grid { grid-template-columns: 1fr; } .location-grid { grid-template-columns: 1fr; gap: 15px; } .location-map { min-height: 300px; } .location-info { padding-top: 20px; } .location-info h2 { font-size: 36px; } }
