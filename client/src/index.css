@@ -329,10 +329,11 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
   .class-photo { min-height: 215px; height: min(68vw, 300px); }
   .class-info { min-width: 0; padding: 19px 17px 18px; }
   .class-title-row { gap: 8px; }
-  .class-info h2 { font-size: clamp(22px, 6.7vw, 32px); line-height: 1.08; word-break: keep-all; }
+  .class-info h2 { margin-top: 4px; font-size: clamp(22px, 6.7vw, 32px); line-height: 1.08; word-break: keep-all; }
   .class-price { padding-top: 7px; font-size: 15px; }
-  .class-facts { display: grid; gap: 7px; margin-top: 12px; font-size: 9px; }
+  .class-facts { display: flex; flex-wrap: nowrap; gap: 12px; margin-top: 12px; font-size: 9px; }
   .class-facts span { gap: 4px; }
+  .class-facts span { white-space: nowrap; }
   .class-facts svg { width: 13px; height: 13px; }
   .class-description { margin-top: 10px; font-size: 10px; line-height: 1.5; }
   .class-inquiry { font-size: 10px; }
