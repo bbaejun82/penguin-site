@@ -298,6 +298,12 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
   .location-map { min-height: 300px; }
 }
 
+@media (pointer: coarse) {
+  .class-item:hover { box-shadow: none; transform: none; }
+  .class-item:hover .photo-scroll img { transform: none; }
+  .photo-scroll img { transition: none; }
+}
+
 .simple-footer { padding-bottom: 100px; position: relative; z-index: 1; }
 .footer-copy { display: flex; flex-direction: column; gap: 3px; }
 .footer-copy small { color: #9d9084; font-size: 9px; }
