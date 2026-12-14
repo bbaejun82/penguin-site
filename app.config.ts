@@ -1,3 +1,3 @@
 export default {
-  logoUrl: "./client/public/favicon.svg",
+  logoUrl: "./client/public/penguin-kitchen-logo.png",
 };

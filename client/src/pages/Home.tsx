@@ -1,17 +1,19 @@
 import { ArrowUpRight, Clock3, Search, Users, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ClassSegment, loadClasses } from "@/data/classes";
 import { loadSiteSettings } from "@/data/site";
 import ContactLinks from "@/components/ContactLinks";
+import { fetchContent } from "@/data/remote";
 
 const filters: ("전체" | ClassSegment)[] = ["전체", "취미", "키즈", "단체", "기념일"];
 function BrandMark({ brandKo, brandEn, brandLogo }: { brandKo: string; brandEn: string; brandLogo: string }) { return <a className="brand-mark" href="/" aria-label={`${brandKo} 홈`}>{brandLogo ? <img className="brand-logo-image" src={brandLogo} alt="" /> : <span className="brand-icon" aria-hidden="true"><span /><span /><span /></span>}<span className="brand-copy"><strong>{brandKo}</strong><small>{brandEn}</small></span></a>; }
 
 export default function Home() {
-  const [classes] = useState(loadClasses);
-  const [site] = useState(loadSiteSettings);
+  const [classes, setClasses] = useState(loadClasses);
+  const [site, setSite] = useState(loadSiteSettings);
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>("전체");
   const [query, setQuery] = useState("");
+  useEffect(() => { fetchContent().then((content) => { setClasses(content.classes); setSite(content.site); }).catch(() => undefined); }, []);
   const filteredClasses = useMemo(() => { const keyword = query.trim().toLowerCase(); return classes.filter((item) => (activeFilter === "전체" || item.tags.includes(activeFilter)) && (!keyword || `${item.title} ${item.subtitle ?? ""} ${item.description} ${item.tags.join(" ")}`.toLowerCase().includes(keyword))); }, [activeFilter, classes, query]);
   return <div className="class-menu-page" id="top">
     <header className="simple-header"><div className="page-container header-inner"><BrandMark brandKo={site.brandKo} brandEn={site.brandEn} brandLogo={site.brandLogo} /><div className="header-actions"><a className="admin-link" href="/admin">관리자</a><a className="header-contact" href={`mailto:${site.contact}?subject=수업 문의`}>문의하기 <ArrowUpRight size={15} /></a><ContactLinks kakaoChannelUrl={site.kakaoChannelUrl} phone={site.phone} sms={site.sms} /></div></div></header>
