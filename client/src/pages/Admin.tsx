@@ -1,6 +1,6 @@
 import { ArrowLeft, GripVertical, ImagePlus, Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
-import { ClassItem, ClassSegment, loadClasses, newClassId } from "@/data/classes";
+import { ClassItem, ClassSegment, defaultClasses, loadClasses, newClassId } from "@/data/classes";
 import { loadSiteSettings, SiteSettings } from "@/data/site";
 import { fetchContent, saveRemoteClasses, saveRemoteSite, uploadRemoteImage } from "@/data/remote";
 
@@ -43,7 +43,7 @@ export default function Admin() {
 
   const removeClass = async (id: string) => { const nextClasses = classes.filter((item) => item.id !== id); try { const content = await saveRemoteClasses(nextClasses); setClasses(content.classes); if (editingId === id) startNew(); } catch (error) { setSavedMessage(error instanceof Error ? error.message : "삭제에 실패했습니다."); } };
   const reorderClasses = async (targetId: string) => { if (!draggedId || draggedId === targetId) return; const nextClasses = [...classes]; const from = nextClasses.findIndex((item) => item.id === draggedId); const to = nextClasses.findIndex((item) => item.id === targetId); if (from < 0 || to < 0) return; const [moved] = nextClasses.splice(from, 1); nextClasses.splice(to, 0, moved); try { const content = await saveRemoteClasses(nextClasses); setClasses(content.classes); setSavedMessage("표시 순서를 서버에 저장했어요."); } catch (error) { setSavedMessage(error instanceof Error ? error.message : "순서 저장에 실패했습니다."); } setDraggedId(null); };
-  const resetClasses = async () => { if (!window.confirm("샘플 수업으로 되돌릴까요? 현재 서버에 저장된 내용은 사라집니다.")) return; try { const content = await saveRemoteClasses(loadClasses()); setClasses(content.classes); startNew(); setSavedMessage("샘플 수업으로 되돌렸어요."); } catch (error) { setSavedMessage(error instanceof Error ? error.message : "초기화에 실패했습니다."); } };
+  const resetClasses = async () => { if (!window.confirm("샘플 수업으로 되돌릴까요? 현재 서버에 저장된 내용은 사라집니다.")) return; try { const content = await saveRemoteClasses(defaultClasses); setClasses(content.classes); startNew(); setSavedMessage("샘플 수업으로 되돌렸어요."); } catch (error) { setSavedMessage(error instanceof Error ? error.message : "초기화에 실패했습니다."); } };
 
   return <div className="admin-page">
     <header className="admin-header"><div className="page-container admin-header-inner"><a className="admin-back" href="/"><ArrowLeft size={16} /> 메인 메뉴</a><span className="admin-title">ADMIN · CLASS MENU</span><a className="admin-brand" href="/">펭귄키친</a></div></header>
