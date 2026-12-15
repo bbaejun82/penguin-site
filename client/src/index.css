@@ -635,3 +635,39 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 /* Align the subtitle rule with the main title's left edge; keep mobile facts adjacent. */
 .class-subtitle{margin-left:0}
 @media(max-width:720px){.class-facts .class-processes{flex:0 1 auto;margin-left:0}.class-facts{gap:7px 14px}}
+
+
+/* Final class-card layout corrections: full-width inquiry, readable 200-char copy. */
+.class-title-row > div:first-child { flex: 1 1 auto; width: 100%; min-width: 0; }
+.class-tags { width: 100%; }
+.class-inquiry-top { margin-left: auto; }
+.class-description {
+  display: block;
+  width: 100%;
+  max-width: none;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow-wrap: break-word;
+}
+@media (max-width: 720px) {
+  .class-item { height: auto; min-height: 0; grid-template-rows: 215px auto; }
+  .class-info { height: auto; min-height: 0; overflow: visible; }
+  .class-title-row { width: 100%; }
+  .class-title-row > div:first-child { flex: 1 1 auto; width: 0; }
+  .class-tags { width: 100%; }
+  .class-inquiry-top { flex: 0 0 auto; margin-left: auto; }
+  .class-facts { display: flex; flex-wrap: wrap; }
+  .class-facts .class-processes { flex: 0 0 100%; width: 100%; margin-left: 0; }
+  .class-description {
+    display: block;
+    width: 100%;
+    max-width: none;
+    overflow: visible;
+    white-space: normal;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    font-size: 11px;
+    line-height: 1.65;
+  }
+}
