@@ -631,3 +631,7 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
  .class-detail-collage img,.class-detail-collage figure:first-child:nth-last-child(odd) img{aspect-ratio:4/3}
 }
 @media(max-width:420px){.class-title-row{display:flex}.class-price{display:block;padding:0 0 3px}}
+
+/* Align the subtitle rule with the main title's left edge; keep mobile facts adjacent. */
+.class-subtitle{margin-left:0}
+@media(max-width:720px){.class-facts .class-processes{flex:0 1 auto;margin-left:0}.class-facts{gap:7px 14px}}
