@@ -444,3 +444,24 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 .admin-section-tabs a.active { background: var(--terracotta); color: #fff; }
 .admin-section-tabs a.active:hover { background: var(--terracotta-dark); color: #fff; }
 .admin-intro { scroll-margin-top: 20px; }
+
+
+/* Consistent image picker, preview and removal controls in admin. */
+.admin-image-field{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fffdf9}
+.admin-image-field-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.admin-image-field-heading strong{font-size:14px;color:var(--ink)}
+.admin-image-field-heading small{font-size:12px;color:var(--muted)}
+.admin-image-add-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;min-height:42px;padding:0 16px;border:1px solid var(--terracotta);border-radius:7px;background:#fff7f0;color:var(--terracotta-dark);font-size:13px;font-weight:700;cursor:pointer;transition:background .18s,border-color .18s}
+.admin-image-add-button:hover{background:#ffede0;border-color:var(--terracotta-dark)}
+.admin-image-add-button .admin-file-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.admin-image-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.admin-image-preview{position:relative;overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:8px;background:#f5eee5}
+.admin-image-preview img{display:block;width:100%;height:125px;object-fit:cover}
+.admin-image-preview.logo-preview{display:flex;align-items:center;gap:14px;padding:12px}
+.admin-image-preview.logo-preview img{width:150px;height:90px;object-fit:contain;background:#fff}
+.admin-image-remove{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:0 10px;border:0;background:#fff1ee;color:#a33e32;font-size:12px;font-weight:700;cursor:pointer}
+.admin-image-preview:not(.logo-preview) .admin-image-remove{width:100%;border-top:1px solid #eadbd4}
+.admin-image-remove:hover{background:#ffe2dc}
+.admin-image-empty{margin:0;padding:18px;border:1px dashed #d9cbbd;border-radius:7px;color:var(--muted);font-size:12px;text-align:center}
+.map-open-link{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:12px 16px;border-radius:6px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;box-shadow:0 4px 18px rgba(30,20,10,.12)}
+.map-open-link:hover{background:#fff4e9;color:var(--terracotta-dark)}
