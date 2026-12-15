@@ -17,7 +17,8 @@ class ContentValidationError extends Error {}
 async function requireAdmin(req: Request, res: Response): Promise<boolean> {
   try {
     const user = await sdk.authenticateRequest(req);
-    if (user.role !== "admin") { adminError(res, 403, "관리자 권한이 필요합니다."); return false; }
+    const isConfiguredOwner = Boolean(process.env.OWNER_OPEN_ID && user.openId === process.env.OWNER_OPEN_ID);
+    if (user.role !== "admin" && !isConfiguredOwner) { adminError(res, 403, "관리자 권한이 필요합니다."); return false; }
     return true;
   } catch {
     adminError(res, 401, "관리자 로그인이 필요합니다.");
