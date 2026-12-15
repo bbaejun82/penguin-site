@@ -365,3 +365,77 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 .upload-box .admin-file-input{height:auto;padding:12px;border:1px solid var(--terracotta);background:#fff;color:var(--ink);cursor:pointer}
 .upload-box .admin-file-input::file-selector-button{margin-right:12px;padding:10px 16px;border:0;background:var(--terracotta);color:#fff;font-weight:700;cursor:pointer}
 @media(max-width:720px){.admin-section-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-section-tabs a{font-size:11px;padding:11px 5px}.admin-section-tabs a:nth-child(2){border-right:0}.admin-section-tabs a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+
+/* Class card polish: keep zoom inside each photo frame and prevent adjacent slides peeking. */
+.class-photo { min-width: 0; overflow: hidden; }
+.photo-scroll {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+.photo-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.photo-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.photo-scroll .photo-slide img {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s ease;
+}
+.class-item:hover .photo-scroll .photo-slide img { transform: scale(1.045); }
+
+/* Stronger left-edge popularity/recommendation ribbons. */
+.class-badge {
+  top: 50%;
+  left: 0;
+  padding: 9px 15px 9px 12px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-left: 0;
+  border-radius: 0 999px 999px 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-shadow: 0 1px 2px rgba(35,20,12,.2);
+  box-shadow: 0 5px 16px rgba(35,20,12,.3);
+  transform: translateY(-50%);
+}
+.class-badge::before { display: inline-block; margin-right: 6px; font-size: 12px; }
+.badge-popular {
+  background: linear-gradient(135deg, #f5c65b, #d98b28);
+  color: #392316;
+  text-shadow: none;
+  border-color: rgba(255,248,220,.9);
+}
+.badge-popular::before { content: "★"; color: #70401c; }
+.badge-recommend {
+  background: linear-gradient(135deg, #e9784d, #b83d31);
+  color: #fff;
+}
+.badge-recommend::before { content: "✦"; color: #fff4d9; }
+
+/* A small indent makes the supporting subtitle read as a second level. */
+.class-subtitle {
+  margin: 7px 0 0 12px;
+  padding-left: 10px;
+  border-left: 2px solid #d9b8a4;
+  color: #80665a;
+}
+@media (pointer: coarse) {
+  .class-item:hover .photo-scroll .photo-slide img { transform: none; }
+}
