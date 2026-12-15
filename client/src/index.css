@@ -567,3 +567,13 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 .equipment-admin-tools>span{flex:none;color:var(--muted);font-size:11px;white-space:nowrap}
 .equipment-admin-row{min-height:88px}
 @media(max-width:720px){.equipment-item{grid-template-columns:minmax(0,1fr) minmax(88px,auto) auto;gap:8px;min-height:48px;height:48px;padding:0 11px}.equipment-name{font-size:12px}.equipment-size{min-width:88px;max-width:110px;font-size:11px}.equipment-quantity{font-size:12px}.equipment-admin-tools{align-items:stretch;flex-direction:column;gap:7px}.equipment-admin-tools>span{align-self:flex-end}.equipment-admin-row{min-height:0}}
+
+
+/* Clear admin save interaction states. */
+.admin-save{transition:background .18s ease,transform .12s ease,box-shadow .18s ease;cursor:pointer;box-shadow:0 2px 0 rgba(92,48,32,.16)}
+.admin-save:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 0 rgba(92,48,32,.12)}
+.admin-save:disabled{opacity:.72;cursor:wait}
+.saved-message{padding:10px 13px;border-radius:7px;line-height:1.55;font-size:12px}
+.saved-message.is-saving{background:#f4eee5;color:#785b43}
+.saved-message.is-success{background:#edf5ec;color:#38643b}
+.saved-message.is-error{background:#fff0ed;color:#a33e32}
