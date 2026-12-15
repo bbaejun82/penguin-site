@@ -476,3 +476,20 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 .location-photo-empty strong{color:var(--ink);font-family:var(--serif);font-size:24px}
 .location-photo-empty span{font-size:12px}
 @media(max-width:720px){.location-photo-gallery{grid-auto-rows:minmax(125px,1fr)}.location-photo-gallery img{min-height:125px}.location-photo-empty{min-height:280px}}
+
+
+/* Keep class badges compact in the top-left corner, clear of gallery arrows. */
+.class-badge {
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+  padding: 4px 9px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  box-shadow: 0 2px 8px rgba(35,20,12,.22);
+  transform: none;
+}
+.class-badge::before { margin-right: 4px; font-size: 10px; }
