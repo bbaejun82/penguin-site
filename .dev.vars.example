@@ -1,0 +1,4 @@
+# Copy this file to .dev.vars for local Wrangler development.
+# Use unique local-only values. Do not commit .dev.vars.
+ADMIN_PASSWORD=replace-with-a-unique-password-at-least-16-characters
+ADMIN_SESSION_SECRET=replace-with-a-random-secret-at-least-32-characters
