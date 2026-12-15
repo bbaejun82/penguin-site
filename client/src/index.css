@@ -465,3 +465,14 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 .admin-image-empty{margin:0;padding:18px;border:1px dashed #d9cbbd;border-radius:7px;color:var(--muted);font-size:12px;text-align:center}
 .map-open-link{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:12px 16px;border-radius:6px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;box-shadow:0 4px 18px rgba(30,20,10,.12)}
 .map-open-link:hover{background:#fff4e9;color:var(--terracotta-dark)}
+
+
+/* Location guidance photos replace the embedded map area. */
+.location-photo-gallery{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(180px,1fr);gap:8px;padding:8px;background:#e9ddd0}
+.location-photo-gallery img{width:100%;height:100%;min-height:180px;object-fit:cover}
+.location-photo-gallery img:first-child:nth-last-child(1){grid-column:1/-1;grid-row:span 2}
+.location-photo-empty{grid-column:1/-1;display:flex;min-height:420px;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center}
+.location-photo-empty svg{color:var(--terracotta)}
+.location-photo-empty strong{color:var(--ink);font-family:var(--serif);font-size:24px}
+.location-photo-empty span{font-size:12px}
+@media(max-width:720px){.location-photo-gallery{grid-auto-rows:minmax(125px,1fr)}.location-photo-gallery img{min-height:125px}.location-photo-empty{min-height:280px}}
