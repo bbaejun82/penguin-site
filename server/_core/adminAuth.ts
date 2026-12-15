@@ -38,6 +38,17 @@ function clientKey(req: Request): string {
   return req.ip || req.socket.remoteAddress || "unknown";
 }
 
+function hasSameOrigin(req: Request): boolean {
+  const origin = req.get("origin");
+  const host = req.get("host");
+  if (!origin || !host) return false;
+  try {
+    return new URL(origin).origin === `${req.protocol}://${host}`;
+  } catch {
+    return false;
+  }
+}
+
 function checkRateLimit(req: Request, res: Response): boolean {
   const now = Date.now();
   const key = clientKey(req);
@@ -93,6 +104,10 @@ export async function isAdminRequest(req: Request): Promise<boolean> {
 }
 
 export async function requireAdmin(req: Request, res: Response): Promise<boolean> {
+  if (!hasSameOrigin(req)) {
+    res.status(403).json({ error: "요청 출처를 확인할 수 없습니다." });
+    return false;
+  }
   if (await isAdminRequest(req)) return true;
   res.status(401).json({ error: "관리자 로그인이 필요합니다." });
   return false;
@@ -100,6 +115,10 @@ export async function requireAdmin(req: Request, res: Response): Promise<boolean
 
 export function registerAdminAuthRoutes(app: Express) {
   app.post("/api/admin/login", async (req, res) => {
+    if (!hasSameOrigin(req)) {
+      res.status(403).json({ error: "요청 출처를 확인할 수 없습니다." });
+      return;
+    }
     if (!checkRateLimit(req, res)) return;
 
     const password = req.body?.password;
