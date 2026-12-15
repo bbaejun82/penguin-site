@@ -22,3 +22,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:cloudflare
+      - name: Validate Cloudflare Worker bundle
+        run: pnpm dlx wrangler deploy --dry-run
