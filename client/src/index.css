@@ -577,3 +577,57 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 .saved-message.is-saving{background:#f4eee5;color:#785b43}
 .saved-message.is-success{background:#edf5ec;color:#38643b}
 .saved-message.is-error{background:#fff0ed;color:#a33e32}
+
+
+/* Class card alignment, red badges, and full photo detail view. */
+.class-tags{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;width:100%;gap:10px}
+.class-category-list{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+.class-inquiry-top{flex:none;margin:0 0 0 auto;white-space:nowrap;align-self:center}
+.class-title-row{align-items:flex-end;gap:16px}
+.class-price{padding-top:0;padding-bottom:3px;align-self:flex-end}
+.class-facts{justify-content:flex-start;align-items:center;gap:14px;min-width:0}
+.class-facts .class-processes{flex:1 1 auto;min-width:0;margin-left:0;white-space:normal}
+.class-processes strong{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.badge-popular,.badge-recommend{background:linear-gradient(135deg,#e64b3c,#bd2929);color:#fff;border-color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(50,10,10,.25)}
+.badge-popular::before,.badge-recommend::before{color:#fff}
+.photo-slide img[role="button"]{cursor:zoom-in}
+.class-detail-page{min-height:100vh;padding-top:1px}
+.class-detail-back{position:fixed;z-index:50;top:18px;left:max(18px,calc((100vw - 980px)/2));display:inline-flex;align-items:center;gap:5px;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,249,.96);color:var(--ink);font-size:12px;font-weight:700;box-shadow:0 4px 18px rgba(55,38,26,.12);backdrop-filter:blur(8px)}
+.class-detail-back:hover{background:var(--terracotta);border-color:var(--terracotta);color:white}
+.class-detail-heading{max-width:850px;margin:0 auto;padding:92px 0 32px}
+.class-detail-heading .heading-kicker{margin-bottom:12px}
+.class-detail-heading h1{margin:0;font-family:"Noto Serif KR",serif;font-size:clamp(36px,6vw,62px);font-weight:700;letter-spacing:-.07em;line-height:1.2}
+.class-detail-subtitle{margin:10px 0 0;color:var(--terracotta-dark);font-size:15px}
+.class-detail-facts{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 30px;margin-top:25px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+.class-detail-facts span{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.class-detail-facts svg{flex:none;color:var(--terracotta)}
+.class-detail-facts strong{color:var(--ink);font-weight:700}
+.class-detail-description{max-width:740px;margin:20px 0 0;color:var(--muted);font-size:14px;line-height:1.9;white-space:pre-line}
+.class-detail-collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 auto 76px}
+.class-detail-collage figure{min-width:0;margin:0;overflow:hidden;background:#e8ddd1}
+.class-detail-collage figure:first-child:nth-last-child(odd){grid-column:1/-1}
+.class-detail-collage img{width:100%;height:100%;max-height:680px;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
+.class-detail-collage figure:first-child:nth-last-child(odd) img{aspect-ratio:16/9}
+.class-detail-collage figure:hover img{transform:scale(1.015)}
+@media(max-width:720px){
+ .class-tags{gap:5px}
+ .class-inquiry-top{font-size:10px;padding-bottom:2px}
+ .class-title-row{align-items:flex-end;gap:8px}
+ .class-title-row>div{min-width:0;flex:1}
+ .class-info h2{font-size:clamp(27px,8vw,34px)}
+ .class-price{display:block;flex:none;padding:0 0 3px;font-size:16px}
+ .class-facts{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:7px 13px;font-size:10px}
+ .class-facts span{max-width:100%;white-space:normal}
+ .class-facts .class-processes{flex:1 1 100%;margin-left:0}
+ .class-processes strong{white-space:normal;overflow:visible;text-overflow:clip}
+ .class-detail-back{top:10px;left:12px;padding:9px 12px}
+ .class-detail-heading{padding:76px 0 25px}
+ .class-detail-heading h1{font-size:38px}
+ .class-detail-facts{gap:10px 18px;margin-top:19px;font-size:11px}
+ .class-detail-facts .class-processes{flex-basis:100%}
+ .class-detail-description{font-size:13px}
+ .class-detail-collage{grid-template-columns:1fr;gap:9px;margin-bottom:52px}
+ .class-detail-collage figure:first-child:nth-last-child(odd){grid-column:auto}
+ .class-detail-collage img,.class-detail-collage figure:first-child:nth-last-child(odd) img{aspect-ratio:4/3}
+}
+@media(max-width:420px){.class-title-row{display:flex}.class-price{display:block;padding:0 0 3px}}
