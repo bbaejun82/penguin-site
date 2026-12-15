@@ -513,3 +513,24 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 .class-badge::before { display: none; content: none; }
 .badge-popular { background: #efe1d6; color: var(--terracotta-dark); }
 .badge-recommend { background: #d9e5d7; color: #405b3d; }
+
+
+/* Fixed class-card geometry: descriptions cannot stretch the photo column. */
+.class-item { height: 250px; min-height: 250px; }
+.class-photo { height: 250px; min-height: 0; }
+.class-info { min-width: 0; min-height: 0; overflow: hidden; }
+.class-tags { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.class-category-list { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; min-width: 0; }
+.class-inquiry-top { flex: 0 0 auto; margin: 0 0 0 auto; padding: 3px 0; white-space: nowrap; font-size: 11px; }
+.class-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.filter-tabs button span, .catalog-result-line strong { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+@media (max-width: 720px) {
+ .class-item { height: auto; min-height: 0; grid-template-columns: 1fr; grid-template-rows: 215px 220px; }
+ .class-photo { height: 215px; min-height: 0; }
+ .class-info { height: 220px; min-height: 0; padding: 18px 17px; }
+ .class-tags { gap: 6px; }
+ .class-inquiry-top { font-size: 10px; }
+ .class-info h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .class-description { margin-top: 10px; -webkit-line-clamp: 2; line-clamp: 2; }
+}
+@media (max-width: 380px) { .class-inquiry-top { font-size: 9px; } .class-category-list { gap: 4px; } }
