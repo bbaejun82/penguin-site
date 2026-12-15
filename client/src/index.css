@@ -746,8 +746,9 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 
 
 /* Stable card inquiry alignment independent of title length and category text. */
-.class-title-row { display: block; width: 100%; min-width: 0; }
-.class-title-row > div:first-child { display: block; width: 100%; min-width: 0; }
+.class-title-row { display: flex; align-items: flex-end; gap: 16px; width: 100%; min-width: 0; }
+.class-title-row > div:first-child { display: block; flex: 1 1 0%; width: 0; min-width: 0; }
+.class-price { flex: 0 0 auto; }
 .class-tags {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) max-content;
