@@ -84,6 +84,7 @@ function validateClasses(value: unknown) {
   return value.map((item: any, index) => {
     if (!item || typeof item !== "object" || Array.isArray(item)) throw new Error(`${index + 1}번째 수업 형식이 올바르지 않습니다.`);
     if (!Array.isArray(item.tags) || !item.tags.length || item.tags.some((tag: unknown) => typeof tag !== "string" || !segments.has(tag))) throw new Error(`${index + 1}번째 수업 태그가 올바르지 않습니다.`);
+    if (item.completedProduct !== undefined && (typeof item.completedProduct !== "string" || item.completedProduct.length > 255)) throw new Error(`${index + 1}번째 수업 완성품 항목이 올바르지 않습니다.`);
     for (const field of ["id", "title", "description", "duration", "age", "price"]) if (typeof item[field] !== "string") throw new Error(`${index + 1}번째 수업의 ${field} 값이 올바르지 않습니다.`);
     if (item.description.length > 200) throw new Error(`${index + 1}번째 수업 소개글은 200자 이하로 입력해 주세요.`);
     if (!Array.isArray(item.images) || item.images.length > 30 || item.images.some((url: unknown) => typeof url !== "string" || url.length > 2048 || !(url.startsWith("/") || url.startsWith("https://") || url.startsWith("http://")))) throw new Error(`${index + 1}번째 수업 사진 주소가 올바르지 않습니다.`);
