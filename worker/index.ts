@@ -1,3 +1,6 @@
+import { defaultClasses } from "../client/src/data/classes";
+import { defaultSiteSettings } from "../client/src/data/site";
+
 interface Env {
   DB: D1Database;
   IMAGES: R2Bucket;
@@ -69,10 +72,8 @@ async function getContent(env: Env) {
     env.DB.prepare("SELECT value FROM content WHERE key = ?").bind("classes").first<{ value: string }>(),
     env.DB.prepare("SELECT value FROM content WHERE key = ?").bind("site").first<{ value: string }>(),
   ]);
-  const defaults = await import("../client/src/data/classes");
-  const siteDefaults = await import("../client/src/data/site");
-  let classes = defaults.defaultClasses;
-  let site = siteDefaults.defaultSiteSettings;
+  let classes = defaultClasses;
+  let site = defaultSiteSettings;
   try { if (classesRow?.value) classes = JSON.parse(classesRow.value); } catch {}
   try { if (siteRow?.value) site = { ...site, ...JSON.parse(siteRow.value) }; } catch {}
   return { classes, site };
