@@ -73,7 +73,7 @@ function validateClasses(value: unknown): ClassItem[] {
 
 const siteTextLimits: Record<Exclude<keyof SiteSettings, "processes" | "rentalImages" | "rentalDurations" | "locationImages">, number> = {
   brandKo: 80, brandEn: 120, brandLogo: 2048, menuEyebrow: 160, menuTitle: 160, menuIntro: 500,
-  rentalEyebrow: 160, rentalTitle: 160, rentalIntro: 500, rentalDescription: 4000, rentalImages: 2048, rentalDurations: 64,
+  rentalEyebrow: 160, rentalTitle: 160, rentalIntro: 500, rentalDescription: 4000,
   locationEyebrow: 160, locationTitle: 160, locationIntro: 500, address: 500, hours: 500, contact: 500, mapNote: 1000, mapEmbedUrl: 2048,
   kakaoChannelUrl: 2048, phone: 80, sms: 80, businessNumber: 120,
 };
@@ -90,7 +90,7 @@ function validateSite(value: unknown): SiteSettings {
   if (site.rentalImages.some((url) => url.length > 2048) || site.locationImages.some((url) => url.length > 2048)) throw new ContentValidationError("사진 주소가 너무 깁니다.");
   const durations = input.rentalDurations === undefined ? defaultSiteSettings.rentalDurations : input.rentalDurations;
   if (!Array.isArray(durations) || durations.length > 10) throw new ContentValidationError("대여 시간 목록은 최대 10개까지 가능합니다.");
-  site.rentalDurations = durations.map((item) => readText(item, "대여 시간", siteTextLimits.rentalDurations, true));
+  site.rentalDurations = durations.map((item) => readText(item, "대여 시간", 64, true));
   const processes = input.processes === undefined ? defaultSiteSettings.processes : input.processes;
   site.processes = readProcesses(processes, "관리자 공정 목록");
   return site;
