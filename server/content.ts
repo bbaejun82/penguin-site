@@ -71,10 +71,10 @@ function validateClasses(value: unknown): ClassItem[] {
   });
 }
 
-const siteTextLimits: Record<Exclude<keyof SiteSettings, "processes" | "rentalImages" | "rentalDurations" | "locationImages">, number> = {
+const siteTextLimits: Record<Exclude<keyof SiteSettings, "processes" | "rentalImages" | "rentalDurations" | "locationImages" | "rentalEquipment">, number> = {
   brandKo: 80, brandEn: 120, brandLogo: 2048, menuEyebrow: 160, menuTitle: 160, menuIntro: 500,
   rentalEyebrow: 160, rentalTitle: 160, rentalIntro: 500, rentalDescription: 4000,
-  locationEyebrow: 160, locationTitle: 160, locationIntro: 500, address: 500, hours: 500, contact: 500, mapNote: 1000, mapEmbedUrl: 2048,
+  locationEyebrow: 160, locationVisitEyebrow: 160, locationVisitTitle: 300, parkingInfo: 1000, locationTitle: 160, locationIntro: 500, address: 500, hours: 500, contact: 500, mapNote: 1000, mapEmbedUrl: 2048,
   kakaoChannelUrl: 2048, inquiryMessageTemplate: 2000, phone: 80, sms: 80, businessNumber: 120,
 };
 
@@ -86,7 +86,7 @@ function validateSite(value: unknown): SiteSettings {
     site[key] = readText(input[key] ?? defaultSiteSettings[key], key, siteTextLimits[key]);
   }
   site.rentalImages = input.rentalImages === undefined ? defaultSiteSettings.rentalImages : readImageUrls(input.rentalImages, "공방 사진");
-  site.locationImages = input.locationImages === undefined ? defaultSiteSettings.locationImages : readImageUrls(input.locationImages, "위치 안내 사진");
+  site.locationImages = input.locationImages === undefined ? defaultSiteSettings.locationImages : readImageUrls(input.locationImages, "위치 안내 사진");\n  const equipment = input.rentalEquipment === undefined ? defaultSiteSettings.rentalEquipment : input.rentalEquipment;\n  if (!Array.isArray(equipment) || equipment.length > 2000) throw new ContentValidationError("보유 물품은 최대 2,000개까지 등록할 수 있습니다.");\n  site.rentalEquipment = equipment.map((item, index) => {\n    if (!isRecord(item)) throw new ContentValidationError(`${index + 1}번째 보유 물품 형식이 올바르지 않습니다.`);\n    const name = readText(item.name, `${index + 1}번째 품목명`, 120, true);\n    const size = readText(item.size ?? "", `${index + 1}번째 사이즈`, 120);\n    const quantity = readText(item.quantity, `${index + 1}번째 수량`, 8, true);\n    if (!/^\\d+$/.test(quantity) || Number(quantity) > 999999) throw new ContentValidationError(`${index + 1}번째 수량은 0 이상의 정수로 입력해 주세요.`);\n    return { name, size, quantity };\n  });
   if (site.rentalImages.some((url) => url.length > 2048) || site.locationImages.some((url) => url.length > 2048)) throw new ContentValidationError("사진 주소가 너무 깁니다.");
   const durations = input.rentalDurations === undefined ? defaultSiteSettings.rentalDurations : input.rentalDurations;
   if (!Array.isArray(durations) || durations.length > 10) throw new ContentValidationError("대여 시간 목록은 최대 10개까지 가능합니다.");
