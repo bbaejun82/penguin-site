@@ -40,7 +40,7 @@ export default function Admin() {
       const removedImages = previousImages.filter((url) => !nextItem.images.includes(url));
       let deletedCount = 0;
       for (const imageUrl of removedImages) {
-        const match = imageUrl.match(/^\\/media\\/(uploads\\/.+)$/);
+        const match = imageUrl.match(/^\/media\/(uploads\/.+)$/);
         if (!match) continue;
         try { await deleteRemoteImage(match[1]); deletedCount++; } catch { /* Keep files still referenced elsewhere. */ }
       }
