@@ -30,9 +30,8 @@ function ClassGallery({ item }: { item: ReturnType<typeof loadClasses>[number] &
   const move = (direction: -1 | 1) => scrollRef.current?.scrollBy({ left: direction * (scrollRef.current.clientWidth || 1), behavior: "smooth" });
   return <div className="class-photo">
     <div className="photo-scroll" ref={scrollRef} aria-label={`${item.title} 사진 ${item.images.length}장`}>
-      {item.images.map((image, imageIndex) => <img key={`${item.id}-${imageIndex}`} src={image} alt={`${item.title} 사진 ${imageIndex + 1}`} onLoad={updateArrows} />)}
+      {item.images.map((image, imageIndex) => <div className="photo-slide" key={`${item.id}-${imageIndex}`}><img src={image} alt={`${item.title} 사진 ${imageIndex + 1}`} onLoad={updateArrows} /></div>)}
     </div>
-    <span className="class-number">{String(item.order ?? 0).padStart(2, "0")}</span>
     {item.badge && <span className={`class-badge badge-${item.badge === "추천" ? "recommend" : "popular"}`}>{item.badge}</span>}
     {canScrollLeft && <button className="photo-arrow photo-arrow-left" type="button" onClick={() => move(-1)} aria-label="이전 사진"><ChevronLeft size={17} /></button>}
     {canScrollRight && <button className="photo-arrow photo-arrow-right" type="button" onClick={() => move(1)} aria-label="다음 사진"><ChevronRight size={17} /></button>}
