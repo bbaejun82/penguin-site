@@ -46,11 +46,10 @@ async function validSession(request: Request, secret: string) {
   try {
     const expected = await hmac(secret, payload);
     const actual = unb64url(signature);
-    if (actual.length !== expected.length || !crypto.subtle.timingSafeEqual) {
-      let mismatch = 0;
-      for (let i = 0; i < expected.length; i++) mismatch |= expected[i] ^ (actual[i] ?? 0);
-      if (mismatch !== 0 || actual.length !== expected.length) return false;
-    } else if (!crypto.subtle.timingSafeEqual(expected, actual)) return false;
+    if (actual.length !== expected.length) return false;
+    let mismatch = 0;
+    for (let i = 0; i < expected.length; i++) mismatch |= expected[i] ^ actual[i];
+    if (mismatch !== 0) return false;
     const data = JSON.parse(new TextDecoder().decode(unb64url(payload)));
     return data.sub === "admin" && Number(data.exp) > Math.floor(Date.now() / 1000);
   } catch { return false; }
