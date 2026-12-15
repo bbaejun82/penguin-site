@@ -1,4 +1,3 @@
-import { startLogin } from "@/const";
 import type { ClassItem } from "./classes";
 import type { SiteSettings } from "./site";
 
@@ -6,9 +5,8 @@ export type ContentPayload = { classes: ClassItem[]; site: SiteSettings };
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, { credentials: "include", ...init, headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) } });
-  if (response.status === 401) { try { startLogin(); } catch { /* local preview can still show the form */ } throw new Error("관리자 로그인이 필요합니다."); }
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error || "서버 요청에 실패했습니다.");
+  if (!response.ok) throw new Error(body.error || (response.status === 401 ? "관리자 로그인이 필요합니다." : "서버 요청에 실패했습니다."));
   return body as T;
 }
 
