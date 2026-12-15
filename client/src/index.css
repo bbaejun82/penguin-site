@@ -534,3 +534,24 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
  .class-description { margin-top: 10px; -webkit-line-clamp: 2; line-clamp: 2; }
 }
 @media (max-width: 380px) { .class-inquiry-top { font-size: 9px; } .class-category-list { gap: 4px; } }
+
+
+/* Rental equipment inventory: responsive live-search results. */
+.rental-equipment{margin:58px 0 62px;padding:clamp(20px,4vw,38px);border:1px solid var(--line);border-radius:12px;background:#fffdf9}
+.rental-equipment-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.rental-equipment-heading h2{margin:7px 0 6px;font-family:var(--serif);font-size:clamp(27px,4vw,38px);font-weight:500}
+.rental-equipment-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.equipment-count{flex:none;padding:7px 12px;border-radius:99px;background:#f3e9df;color:var(--terracotta-dark);font-size:12px;font-weight:700}
+.equipment-search{width:100%;margin-bottom:18px;background:#fff}
+.equipment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.equipment-item{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:15px 16px;border:1px solid #eee4da;border-radius:8px;background:#fff}
+.equipment-item>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.equipment-item strong{overflow-wrap:anywhere;color:var(--ink);font-size:14px}
+.equipment-item small{color:var(--muted);font-size:11px}
+.equipment-item>span{flex:none;color:var(--terracotta-dark);font-size:13px;font-weight:700;white-space:nowrap}
+.equipment-empty{padding:34px 12px;border:1px dashed #ddcfc2;border-radius:8px;color:var(--muted);font-size:13px;text-align:center}
+.equipment-admin-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.equipment-admin-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(90px,.55fr) auto;align-items:end;gap:10px;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fffdf9}
+.equipment-admin-row label{min-width:0}
+.equipment-admin-remove{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 11px;border:1px solid #ead7d0;border-radius:6px;background:#fff4f1;color:#a33e32;font-size:12px;font-weight:700;cursor:pointer}
+@media(max-width:720px){.rental-equipment{margin:38px 0 44px;padding:20px 15px}.rental-equipment-heading{align-items:flex-start}.rental-equipment-heading p{font-size:11px}.equipment-grid{grid-template-columns:1fr}.equipment-item{padding:13px}.equipment-admin-row{grid-template-columns:1fr 1fr;gap:9px}.equipment-admin-row label:first-child{grid-column:1/-1}.equipment-admin-remove{width:100%}}
