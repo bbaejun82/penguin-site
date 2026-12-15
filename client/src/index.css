@@ -439,3 +439,8 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 @media (pointer: coarse) {
   .class-item:hover .photo-scroll .photo-slide img { transform: none; }
 }
+
+/* Admin settings are separate pages, with a clear active destination. */
+.admin-section-tabs a.active { background: var(--terracotta); color: #fff; }
+.admin-section-tabs a.active:hover { background: var(--terracotta-dark); color: #fff; }
+.admin-intro { scroll-margin-top: 20px; }
