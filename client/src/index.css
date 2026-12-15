@@ -555,3 +555,15 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 .equipment-admin-row label{min-width:0}
 .equipment-admin-remove{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 11px;border:1px solid #ead7d0;border-radius:6px;background:#fff4f1;color:#a33e32;font-size:12px;font-weight:700;cursor:pointer}
 @media(max-width:720px){.rental-equipment{margin:38px 0 44px;padding:20px 15px}.rental-equipment-heading{align-items:flex-start}.rental-equipment-heading p{font-size:11px}.equipment-grid{grid-template-columns:1fr}.equipment-item{padding:13px}.equipment-admin-row{grid-template-columns:1fr 1fr;gap:9px}.equipment-admin-row label:first-child{grid-column:1/-1}.equipment-admin-remove{width:100%}}
+
+
+/* Compact single-line equipment rows and searchable admin inventory. */
+.equipment-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,auto) auto;align-items:center;gap:12px;min-height:52px;height:52px;padding:0 16px;white-space:nowrap;overflow:hidden}
+.equipment-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.equipment-size{display:block;min-width:112px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:12px;text-align:left}
+.equipment-quantity{min-width:34px;flex:none;color:var(--terracotta-dark);font-size:13px;font-weight:700;white-space:nowrap;text-align:right}
+.equipment-admin-tools{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+.equipment-admin-search{flex:1;min-width:0;margin:0;background:#fff}
+.equipment-admin-tools>span{flex:none;color:var(--muted);font-size:11px;white-space:nowrap}
+.equipment-admin-row{min-height:88px}
+@media(max-width:720px){.equipment-item{grid-template-columns:minmax(0,1fr) minmax(88px,auto) auto;gap:8px;min-height:48px;height:48px;padding:0 11px}.equipment-name{font-size:12px}.equipment-size{min-width:88px;max-width:110px;font-size:11px}.equipment-quantity{font-size:12px}.equipment-admin-tools{align-items:stretch;flex-direction:column;gap:7px}.equipment-admin-tools>span{align-self:flex-end}.equipment-admin-row{min-height:0}}
