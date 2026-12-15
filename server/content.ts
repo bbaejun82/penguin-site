@@ -1,10 +1,10 @@
-import type { Express, Request, Response } from "express";
+import type { Express, Response } from "express";
 import { eq, asc } from "drizzle-orm";
 import { defaultClasses, type ClassItem, type ClassSegment } from "../client/src/data/classes";
 import { defaultSiteSettings, type SiteSettings } from "../client/src/data/site";
 import { bakeClasses, bakeSiteContent } from "../drizzle/schema";
 import { getDb } from "./db";
-import { sdk } from "./_core/sdk";
+import { requireAdmin } from "./_core/adminAuth";
 import { storagePutPublic } from "./storage";
 
 const allowedSegments = new Set<ClassSegment>(["취미", "키즈", "단체", "기념일"]);
@@ -13,18 +13,6 @@ const maxUploadBytes = 8 * 1024 * 1024;
 const adminError = (res: Response, status: number, message: string) => res.status(status).json({ error: message });
 
 class ContentValidationError extends Error {}
-
-async function requireAdmin(req: Request, res: Response): Promise<boolean> {
-  try {
-    const user = await sdk.authenticateRequest(req);
-    const isConfiguredOwner = Boolean(process.env.OWNER_OPEN_ID && user.openId === process.env.OWNER_OPEN_ID);
-    if (user.role !== "admin" && !isConfiguredOwner) { adminError(res, 403, "관리자 권한이 필요합니다."); return false; }
-    return true;
-  } catch {
-    adminError(res, 401, "관리자 로그인이 필요합니다.");
-    return false;
-  }
-}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
