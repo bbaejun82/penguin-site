@@ -8,7 +8,7 @@ type ContactLinksProps = {
 };
 
 export default function ContactLinks({ kakaoChannelUrl, phone, sms, inquiryMessageTemplate }: ContactLinksProps) {
-  const smsBody = (inquiryMessageTemplate || "안녕하세요. '{수업명}' 수업 문의 드려요.\n인원 :\n희망 일자 :").replace(/\\{수업명\\}/g, "수업");
+  const smsBody = (inquiryMessageTemplate || "안녕하세요. '{수업명}' 수업 문의 드려요.\n인원 :\n희망 일자 :").replace(/\{수업명\}/g, "수업");
   const links = [
     { label: "카카오채널", value: kakaoChannelUrl, icon: <MessageCircle size={14} />, className: "kakao-link", href: kakaoChannelUrl || "/admin" },
     { label: "전화", value: phone, icon: <Phone size={14} />, className: "", href: phone ? `tel:${phone}` : "/admin" },
