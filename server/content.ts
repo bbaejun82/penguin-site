@@ -74,6 +74,7 @@ function validateClasses(value: unknown): ClassItem[] {
 const siteTextLimits: Record<Exclude<keyof SiteSettings, "processes" | "rentalImages" | "rentalDurations" | "locationImages" | "rentalEquipment">, number> = {
   brandKo: 80, brandEn: 120, brandLogo: 2048, menuEyebrow: 160, menuTitle: 160, menuIntro: 500,
   rentalEyebrow: 160, rentalTitle: 160, rentalIntro: 500, rentalDescription: 4000,
+  rentalEquipmentEyebrow: 160, rentalEquipmentTitle: 160, rentalEquipmentIntro: 500, menuFooterCopy: 500, rentalFooterCopy: 500,
   locationEyebrow: 160, locationVisitEyebrow: 160, locationVisitTitle: 300, parkingInfo: 1000, locationTitle: 160, locationIntro: 500, address: 500, hours: 500, contact: 500, mapNote: 1000, mapEmbedUrl: 2048,
   kakaoChannelUrl: 2048, inquiryMessageTemplate: 2000, phone: 80, sms: 80, businessNumber: 120,
 };
