@@ -62,6 +62,7 @@ function validateClasses(value: unknown): ClassItem[] {
       tags,
       description: readText(entry.description, `${index + 1}번째 소개`, 200, true),
       duration: readText(entry.duration, `${index + 1}번째 소요 시간`, 128, true),
+      completedProduct: readText(entry.completedProduct ?? "", `${index + 1}번째 완성품`, 255),
       age: readText(entry.age, `${index + 1}번째 권장 연령`, 128, true),
       processes: readProcesses(entry.processes ?? [], `${index + 1}번째 수업`),
       price: readText(entry.price, `${index + 1}번째 가격`, 128, true),
