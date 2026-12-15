@@ -85,7 +85,7 @@ function validateClasses(value: unknown) {
     if (!item || typeof item !== "object" || Array.isArray(item)) throw new Error(`${index + 1}번째 수업 형식이 올바르지 않습니다.`);
     if (!Array.isArray(item.tags) || !item.tags.length || item.tags.some((tag: unknown) => typeof tag !== "string" || !segments.has(tag))) throw new Error(`${index + 1}번째 수업 태그가 올바르지 않습니다.`);
     for (const field of ["id", "title", "description", "duration", "age", "price"]) if (typeof item[field] !== "string") throw new Error(`${index + 1}번째 수업의 ${field} 값이 올바르지 않습니다.`);
-    if (!Array.isArray(item.images) || item.images.length > 30 || item.images.some((url: unknown) => typeof url !== "string" || url.length > 2048)) throw new Error(`${index + 1}번째 수업 사진 주소가 올바르지 않습니다.`);
+    if (!Array.isArray(item.images) || item.images.length > 30 || item.images.some((url: unknown) => typeof url !== "string" || url.length > 2048 || !(url.startsWith("/") || /^https?:\\/\\//i.test(url)))) throw new Error(`${index + 1}번째 수업 사진 주소가 올바르지 않습니다.`);
     return item;
   });
 }
@@ -103,6 +103,7 @@ async function routeApi(request: Request, env: Env): Promise<Response | null> {
     if (!env.ADMIN_PASSWORD || env.ADMIN_PASSWORD.length < 16 || !env.ADMIN_SESSION_SECRET || env.ADMIN_SESSION_SECRET.length < 32) return json({ error: "관리자 로그인 환경변수가 설정되지 않았습니다." }, 503);
     const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
     const now = Math.floor(Date.now() / 1000);
+    await env.DB.prepare("DELETE FROM login_attempts WHERE window_start < ?").bind(now - 900).run();
     const record = await env.DB.prepare("SELECT attempts, window_start FROM login_attempts WHERE ip = ?").bind(ip).first<{ attempts: number; window_start: number }>();
     if (record && now - record.window_start < 900 && record.attempts >= 5) return json({ error: "로그인 시도가 너무 많습니다. 15분 후 다시 시도해 주세요." }, 429);
     let body: any;
