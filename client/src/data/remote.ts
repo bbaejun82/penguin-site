@@ -14,3 +14,4 @@ export function fetchContent() { return request<ContentPayload>("/api/content");
 export function saveRemoteClasses(classes: ClassItem[]) { return request<ContentPayload>("/api/admin/classes", { method: "PUT", body: JSON.stringify(classes) }); }
 export function saveRemoteSite(site: SiteSettings) { return request<ContentPayload>("/api/admin/site", { method: "PUT", body: JSON.stringify(site) }); }
 export function uploadRemoteImage(data: string, fileName = "image.webp", contentType = "image/webp") { return request<{ url: string }>("/api/admin/upload-image", { method: "POST", body: JSON.stringify({ data, fileName, contentType }) }); }
+export function deleteRemoteImage(key: string) { return request<{ success: boolean }>("/api/admin/delete-image", { method: "POST", body: JSON.stringify({ key }) }); }
