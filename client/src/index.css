@@ -886,3 +886,45 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
     font-size: 11px !important;
   }
 }
+
+
+/* Uniform class facts rows: never split labels or values across lines. */
+.class-info { container-type: inline-size; }
+.class-facts {
+  display: grid !important;
+  grid-template-columns: minmax(0, auto) minmax(0, auto) minmax(0, 1fr);
+  align-items: center;
+  justify-content: initial;
+  gap: 7px 18px !important;
+  min-width: 0;
+}
+.class-facts > span {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap !important;
+}
+.class-facts > span strong {
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: normal !important;
+  word-break: keep-all;
+}
+.class-facts > .class-processes { min-width: 0; }
+@container (max-width: 560px) {
+  .class-facts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 8px !important;
+    column-gap: 12px !important;
+  }
+  .class-facts > .class-processes { grid-column: 1 / -1; }
+}
+@container (max-width: 360px) {
+  .class-facts { grid-template-columns: minmax(0, 1fr); row-gap: 7px !important; }
+  .class-facts > .class-processes { grid-column: 1; }
+}
