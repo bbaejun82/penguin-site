@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "penguin-kitchen-db",
-      "database_id": "CREATE_D1_DATABASE_AND_REPLACE_THIS_ID",
+      "database_id": "7a65b0b8-bbd0-420f-b971-bac6189b8632",
       "migrations_dir": "migrations"
     }
   ],
