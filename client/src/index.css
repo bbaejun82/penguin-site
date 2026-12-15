@@ -67,6 +67,8 @@ img { display: block; max-width: 100%; }
 .class-facts span { display: inline-flex; align-items: center; gap: 6px; }
 .class-facts svg { color: var(--terracotta); }
 .class-facts strong { color: var(--ink); font-weight: 600; }
+.class-processes { min-width: 0; }
+.class-processes strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .class-description { max-width: 520px; margin: 12px 0 10px; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .class-inquiry { display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-top: auto; padding-bottom: 4px; border-bottom: 1px solid var(--terracotta); color: var(--terracotta-dark); font-size: 11px; font-weight: 700; }
 .class-inquiry svg { transition: transform .2s; }
@@ -200,6 +202,9 @@ img { display: block; max-width: 100%; }
 .tag-field { margin: 16px 0 0; padding: 0; border: 0; }
 .tag-field legend { padding: 0; color: var(--muted); font-size: 11px; font-weight: 600; }
 .tag-field legend small { margin-left: 5px; color: #a69a8e; font-size: 9px; font-weight: 400; }
+.process-field { margin: 16px 0 0; padding: 0; border: 0; }
+.process-field legend { padding: 0; color: var(--muted); font-size: 11px; font-weight: 600; }
+.process-field legend small { margin-left: 5px; color: #a69a8e; font-size: 9px; font-weight: 400; }
 .tag-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
 .tag-options button { padding: 7px 10px; border: 1px solid var(--line); background: #fffefa; color: var(--muted); font-size: 11px; }
 .tag-options button.selected { border-color: var(--terracotta); background: var(--terracotta); color: white; }

@@ -50,6 +50,11 @@ function readImageUrls(value: unknown, field: string): string[] {
   });
 }
 
+function readProcesses(value: unknown, field: string): string[] {
+  if (!Array.isArray(value) || value.length > 20) throw new ContentValidationError(`${field} 공정은 최대 20개까지 선택할 수 있습니다.`);
+  return [...new Set(value.map((item) => readText(item, `${field} 공정`, 80, true)))];
+}
+
 function validateClasses(value: unknown): ClassItem[] {
   if (!Array.isArray(value) || value.length > 200) throw new ContentValidationError("수업 목록은 배열이며 최대 200개까지 저장할 수 있습니다.");
   return value.map((entry, index) => {
@@ -69,6 +74,7 @@ function validateClasses(value: unknown): ClassItem[] {
       description: readText(entry.description, `${index + 1}번째 소개`, 4000, true),
       duration: readText(entry.duration, `${index + 1}번째 소요 시간`, 128, true),
       age: readText(entry.age, `${index + 1}번째 권장 연령`, 128, true),
+      processes: readProcesses(entry.processes ?? [], `${index + 1}번째 수업`),
       price: readText(entry.price, `${index + 1}번째 가격`, 128, true),
       images: readImageUrls(entry.images, `${index + 1}번째 수업`),
       ...(badge ? { badge } : {}),
@@ -76,7 +82,7 @@ function validateClasses(value: unknown): ClassItem[] {
   });
 }
 
-const siteTextLimits: Record<keyof SiteSettings, number> = {
+const siteTextLimits: Record<Exclude<keyof SiteSettings, "processes">, number> = {
   brandKo: 80, brandEn: 120, brandLogo: 2048, menuEyebrow: 160, menuTitle: 160, menuIntro: 500,
   rentalEyebrow: 160, rentalTitle: 160, rentalIntro: 500, rentalDescription: 4000, rentalImages: 2048, rentalDurations: 64,
   locationEyebrow: 160, locationTitle: 160, locationIntro: 500, address: 500, hours: 500, contact: 500, mapNote: 1000, mapEmbedUrl: 2048,
@@ -86,7 +92,7 @@ const siteTextLimits: Record<keyof SiteSettings, number> = {
 function validateSite(value: unknown): SiteSettings {
   const input = isRecord(value) ? value : {};
   const site = {} as SiteSettings;
-  for (const key of Object.keys(siteTextLimits) as Array<keyof SiteSettings>) {
+  for (const key of Object.keys(siteTextLimits) as Array<Exclude<keyof SiteSettings, "processes">>) {
     if (key === "rentalImages" || key === "rentalDurations") continue;
     site[key] = readText(input[key] ?? defaultSiteSettings[key], key, siteTextLimits[key]);
   }
@@ -95,6 +101,8 @@ function validateSite(value: unknown): SiteSettings {
   const durations = input.rentalDurations === undefined ? defaultSiteSettings.rentalDurations : input.rentalDurations;
   if (!Array.isArray(durations) || durations.length > 10) throw new ContentValidationError("대여 시간 목록은 최대 10개까지 가능합니다.");
   site.rentalDurations = durations.map((item) => readText(item, "대여 시간", siteTextLimits.rentalDurations, true));
+  const processes = input.processes === undefined ? defaultSiteSettings.processes : input.processes;
+  site.processes = readProcesses(processes, "관리자 공정 목록");
   return site;
 }
 
@@ -113,7 +121,7 @@ export async function readContent() {
     db.select().from(bakeClasses).orderBy(asc(bakeClasses.sortOrder)),
     db.select().from(bakeSiteContent).where(eq(bakeSiteContent.id, 1)).limit(1),
   ]);
-  const classes = classRows.length ? classRows.map((row) => ({ id: row.id, title: row.title, subtitle: row.subtitle ?? "", tags: parseArray(row.tags) as ClassItem["tags"], description: row.description, duration: row.duration, age: row.age, price: row.price, images: parseArray(row.images), badge: row.badge === "추천" || row.badge === "인기" ? row.badge : undefined })) : defaultClasses;
+  const classes = classRows.length ? classRows.map((row) => ({ id: row.id, title: row.title, subtitle: row.subtitle ?? "", tags: parseArray(row.tags) as ClassItem["tags"], description: row.description, duration: row.duration, age: row.age, processes: parseArray(row.processes), price: row.price, images: parseArray(row.images), badge: row.badge === "추천" || row.badge === "인기" ? row.badge : undefined })) : defaultClasses;
   const site = siteRows[0] ? parseObject(siteRows[0].data, defaultSiteSettings) : defaultSiteSettings;
   return { classes, site };
 }
@@ -123,7 +131,7 @@ async function saveClasses(value: unknown) {
   if (!db) throw new Error("데이터베이스가 연결되지 않았습니다.");
   const items = validateClasses(value);
   await db.delete(bakeClasses).execute();
-  if (items.length) await db.insert(bakeClasses).values(items.map((item, index) => ({ id: item.id, title: item.title, subtitle: item.subtitle ?? "", tags: JSON.stringify(item.tags), description: item.description, duration: item.duration, age: item.age, price: item.price, images: JSON.stringify(item.images), badge: item.badge ?? null, sortOrder: index }))).execute();
+  if (items.length) await db.insert(bakeClasses).values(items.map((item, index) => ({ id: item.id, title: item.title, subtitle: item.subtitle ?? "", tags: JSON.stringify(item.tags), description: item.description, duration: item.duration, age: item.age, processes: JSON.stringify(item.processes), price: item.price, images: JSON.stringify(item.images), badge: item.badge ?? null, sortOrder: index }))).execute();
 }
 
 async function saveSite(value: unknown) {

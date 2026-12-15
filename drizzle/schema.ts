@@ -23,6 +23,7 @@ export const bakeClasses = mysqlTable("bake_classes", {
   description: text("description").notNull(),
   duration: varchar("duration", { length: 128 }).notNull(),
   age: varchar("age", { length: 128 }).notNull(),
+  processes: text("processes").notNull(),
   price: varchar("price", { length: 128 }).notNull(),
   images: text("images").notNull(),
   badge: varchar("badge", { length: 16 }),
