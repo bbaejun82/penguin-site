@@ -356,3 +356,12 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
   .class-price { display: block; padding-top: 7px; }
   .class-category { padding: 2px 6px; font-size: 8px; }
 }
+
+/* Admin navigation and upload controls */
+.admin-section-tabs{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 22px;border:1px solid var(--line);background:var(--paper);box-shadow:0 4px 14px rgba(50,30,20,.05)}
+.admin-section-tabs a{padding:13px 8px;text-align:center;color:var(--muted);font-size:12px;font-weight:700;border-right:1px solid var(--line)}
+.admin-section-tabs a:last-child{border-right:0}.admin-section-tabs a:hover{background:#fff4e9;color:var(--terracotta-dark)}
+.admin-subsection{margin-top:26px;padding:12px 0 5px;border-bottom:1px solid var(--line)}.admin-subsection h3{margin:0;color:var(--terracotta-dark);font-family:var(--serif);font-size:22px}
+.upload-box .admin-file-input{height:auto;padding:12px;border:1px solid var(--terracotta);background:#fff;color:var(--ink);cursor:pointer}
+.upload-box .admin-file-input::file-selector-button{margin-right:12px;padding:10px 16px;border:0;background:var(--terracotta);color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:720px){.admin-section-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-section-tabs a{font-size:11px;padding:11px 5px}.admin-section-tabs a:nth-child(2){border-right:0}.admin-section-tabs a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
