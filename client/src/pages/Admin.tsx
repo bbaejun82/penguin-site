@@ -93,7 +93,7 @@ export default function Admin() {
       setSite(content.site); savedSiteRef.current = content.site;
       const removed = [...previous.rentalImages.filter((url) => !content.site.rentalImages.includes(url)), ...(previous.locationImages ?? []).filter((url) => !(content.site.locationImages ?? []).includes(url)), ...(previous.brandLogo && previous.brandLogo !== content.site.brandLogo ? [previous.brandLogo] : [])];
       let deletedCount = 0;
-      for (const url of removed) { const match = url.match(/^\\/media\\/(uploads\\/.+)$/); if (match) { try { await deleteRemoteImage(match[1]); deletedCount++; } catch { /* Keep files still referenced elsewhere. */ } } }
+      for (const url of removed) { const match = url.match(/^\/media\/(uploads\/.+)$/); if (match) { try { await deleteRemoteImage(match[1]); deletedCount++; } catch { /* Keep files still referenced elsewhere. */ } } }
       setSiteMessage(`저장 완료! 변경 내용이 모든 방문자에게 반영됐습니다.${deletedCount ? ` 사용하지 않는 사진 ${deletedCount}장도 저장소에서 삭제했습니다.` : ""}`);
     } catch (error) {
       setSiteMessage(error instanceof Error ? `저장 실패: ${error.message}` : "저장에 실패했습니다. 다시 시도해 주세요.");
