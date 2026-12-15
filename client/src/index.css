@@ -940,3 +940,27 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
   .location-live-map { min-height: 350px; }
   .naver-map-canvas { height: 310px; min-height: 310px; }
 }
+
+
+/* Keep the embedded map sized to its own viewport instead of stretching to the info column. */
+.location-grid { align-items: start; }
+.location-live-map {
+  align-self: start;
+  height: auto;
+  min-height: 0;
+}
+.naver-map-canvas {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 440px;
+  min-height: 440px;
+}
+.location-map-caption {
+  flex: 0 0 48px;
+  min-height: 48px;
+}
+@media (max-width: 720px) {
+  .location-live-map { min-height: 0; }
+  .naver-map-canvas { height: 340px; min-height: 340px; }
+}
