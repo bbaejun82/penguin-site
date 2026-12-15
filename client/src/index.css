@@ -44,7 +44,7 @@ img { display: block; max-width: 100%; }
 .menu-heading { padding: 66px 0 38px; text-align: center; }
 .heading-kicker { margin: 0 0 17px; color: var(--terracotta); font-size: 10px; font-weight: 700; letter-spacing: .19em; }
 .menu-heading h1 { margin: 0; font-family: var(--serif); font-size: clamp(47px, 7vw, 73px); font-weight: 600; letter-spacing: -.065em; line-height: .95; }
-.menu-heading > p:last-child { margin: 16px 0 0; padding-left: 3px; color: var(--muted); font-size: 14px; }
+.menu-heading > p:last-child { margin: 16px 0 0; padding-left: 8px; color: var(--muted); font-size: 14px; }
 
 .class-list { display: grid; gap: 12px; padding-bottom: 76px; }
 .class-item { display: grid; grid-template-columns: 31% 69%; min-height: 205px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); transition: transform .25s ease, box-shadow .25s ease; }
