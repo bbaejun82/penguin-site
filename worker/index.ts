@@ -141,6 +141,25 @@ async function routeApi(request: Request, env: Env): Promise<Response | null> {
         return json(await getContent(env));
       } catch { return json({ error: "사이트 설정 저장에 실패했습니다." }, 400); }
     }
+    if (path === "/api/admin/delete-image" && request.method === "POST") {
+      try {
+        const body: any = await request.json();
+        const key = typeof body?.key === "string" ? body.key : "";
+        if (!key.startsWith("uploads/") || key.includes("..")) return json({ error: "삭제할 이미지 경로가 올바르지 않습니다." }, 400);
+        const [classesRow, siteRow] = await Promise.all([
+          env.DB.prepare("SELECT value FROM content WHERE key = ?").bind("classes").first<{ value: string }>(),
+          env.DB.prepare("SELECT value FROM content WHERE key = ?").bind("site").first<{ value: string }>(),
+        ]);
+        const classes = classesRow?.value ? JSON.parse(classesRow.value) : defaultClasses;
+        const site = siteRow?.value ? JSON.parse(siteRow.value) : defaultSiteSettings;
+        const targetUrl = `/media/${key}`;
+        const inUse = (Array.isArray(classes) && classes.some((item: any) => Array.isArray(item.images) && item.images.includes(targetUrl))) ||
+          (Array.isArray(site?.rentalImages) && site.rentalImages.includes(targetUrl));
+        if (inUse) return json({ error: "다른 곳에서 사용 중인 사진입니다. 먼저 연결을 해제하고 저장해 주세요." }, 409);
+        await env.IMAGES.delete(key);
+        return json({ success: true });
+      } catch { return json({ error: "R2 사진 삭제에 실패했습니다." }, 500); }
+    }
     if (path === "/api/admin/upload-image" && request.method === "POST") {
       try {
         const body: any = await request.json();
