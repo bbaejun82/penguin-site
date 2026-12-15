@@ -22,5 +22,8 @@
       "bucket_name": "penguin-kitchen-images"
     }
   ],
-  "observability": { "enabled": true }
+  "observability": {
+    "enabled": true
+  },
+  "keep_vars": true
 }
