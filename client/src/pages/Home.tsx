@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ClassSegment, loadClasses } from "@/data/classes";
 import { loadSiteSettings } from "@/data/site";
 import ContactLinks from "@/components/ContactLinks";
+import BrandMark from "@/components/BrandMark";
 import { fetchContent } from "@/data/remote";
 
 const filters: ("전체" | ClassSegment)[] = ["전체", "취미", "키즈", "단체", "기념일"];
@@ -38,7 +39,6 @@ function ClassGallery({ item }: { item: ReturnType<typeof loadClasses>[number] &
     <span className="photo-count" aria-hidden="true">{item.images.length} PHOTOS</span>
   </div>;
 }
-function BrandMark({ brandKo, brandEn, brandLogo }: { brandKo: string; brandEn: string; brandLogo: string }) { return <a className="brand-mark" href="/" aria-label={`${brandKo} 홈`}>{brandLogo ? <img className="brand-logo-image" src={brandLogo} alt="" /> : <span className="brand-icon" aria-hidden="true"><span /><span /><span /></span>}<span className="brand-copy"><strong>{brandKo}</strong><small>{brandEn}</small></span></a>; }
 
 export default function Home() {
   const [classes, setClasses] = useState(loadClasses);
