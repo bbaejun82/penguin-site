@@ -71,7 +71,7 @@ function validateClasses(value: unknown): ClassItem[] {
   });
 }
 
-const siteTextLimits: Record<Exclude<keyof SiteSettings, "processes">, number> = {
+const siteTextLimits: Record<Exclude<keyof SiteSettings, "processes" | "rentalImages" | "rentalDurations" | "locationImages">, number> = {
   brandKo: 80, brandEn: 120, brandLogo: 2048, menuEyebrow: 160, menuTitle: 160, menuIntro: 500,
   rentalEyebrow: 160, rentalTitle: 160, rentalIntro: 500, rentalDescription: 4000, rentalImages: 2048, rentalDurations: 64,
   locationEyebrow: 160, locationTitle: 160, locationIntro: 500, address: 500, hours: 500, contact: 500, mapNote: 1000, mapEmbedUrl: 2048,
@@ -82,11 +82,12 @@ function validateSite(value: unknown): SiteSettings {
   const input = isRecord(value) ? value : {};
   const site = {} as SiteSettings;
   for (const key of Object.keys(siteTextLimits) as Array<Exclude<keyof SiteSettings, "processes">>) {
-    if (key === "rentalImages" || key === "rentalDurations") continue;
+    if (key === "rentalImages" || key === "rentalDurations" || key === "locationImages") continue;
     site[key] = readText(input[key] ?? defaultSiteSettings[key], key, siteTextLimits[key]);
   }
   site.rentalImages = input.rentalImages === undefined ? defaultSiteSettings.rentalImages : readImageUrls(input.rentalImages, "공방 사진");
-  if (site.rentalImages.some((url) => url.length > siteTextLimits.rentalImages)) throw new ContentValidationError("공방 사진 주소가 너무 깁니다.");
+  site.locationImages = input.locationImages === undefined ? defaultSiteSettings.locationImages : readImageUrls(input.locationImages, "위치 안내 사진");
+  if (site.rentalImages.some((url) => url.length > 2048) || site.locationImages.some((url) => url.length > 2048)) throw new ContentValidationError("사진 주소가 너무 깁니다.");
   const durations = input.rentalDurations === undefined ? defaultSiteSettings.rentalDurations : input.rentalDurations;
   if (!Array.isArray(durations) || durations.length > 10) throw new ContentValidationError("대여 시간 목록은 최대 10개까지 가능합니다.");
   site.rentalDurations = durations.map((item) => readText(item, "대여 시간", siteTextLimits.rentalDurations, true));
