@@ -22,6 +22,7 @@ export type SiteSettings = {
   locationImages: string[];
   mapEmbedUrl: string;
   kakaoChannelUrl: string;
+  inquiryMessageTemplate: string;
   phone: string;
   sms: string;
   businessNumber: string;
@@ -31,7 +32,7 @@ const imageBase = "/manus-storage/public/async-images/I4EMbTip98eikA3BgBNczC";
 export const defaultSiteSettings: SiteSettings = {
   brandKo: "펭귄키친", brandEn: "PENGUIN KITCHEN", brandLogo: "", menuEyebrow: "PENGUIN KITCHEN · CLASS MENU", menuTitle: "베이킹 수업 메뉴", menuIntro: "만들고 싶은 품목을 골라보세요.",
   rentalEyebrow: "PENGUIN KITCHEN · SPACE RENTAL", rentalTitle: "공방 대여", rentalIntro: "좋은 장면을 만들 수 있는 따뜻한 공간입니다.", rentalDescription: "베이킹 모임, 촬영, 소규모 클래스와 브랜드 행사를 위한 공간을 대여합니다. 넓은 작업대와 자연광이 머무는 오븐 공간을 편하게 사용해보세요.", rentalImages: [`${imageBase}/image-1.webp`, `${imageBase}/image-2.webp`, `${imageBase}/image-3.webp`, `${imageBase}/image-4.webp`], rentalDurations: ["3시간", "6시간", "종일"], processes: ["반죽", "팬닝", "발효", "성형", "굽기", "글라사주", "아이싱", "데코", "포장"],
-  locationEyebrow: "PENGUIN KITCHEN · VISIT", locationTitle: "위치 안내", locationIntro: "찾아오는 길과 운영 시간을 안내합니다.", address: "서울 마포구 성미산로 17길 28, 2층", hours: "화–토 11:00–19:00 · 일·월 휴무", contact: "hello@penguinkitchen.kr", mapNote: "연남동 골목 안, 작은 오븐 간판을 찾아주세요.", locationImages: [], mapEmbedUrl: "", kakaoChannelUrl: "", phone: "", sms: "", businessNumber: "",
+  locationEyebrow: "PENGUIN KITCHEN · VISIT", locationTitle: "위치 안내", locationIntro: "찾아오는 길과 운영 시간을 안내합니다.", address: "서울 마포구 성미산로 17길 28, 2층", hours: "화–토 11:00–19:00 · 일·월 휴무", contact: "hello@penguinkitchen.kr", mapNote: "연남동 골목 안, 작은 오븐 간판을 찾아주세요.", locationImages: [], mapEmbedUrl: "", kakaoChannelUrl: "", inquiryMessageTemplate: "안녕하세요. '{수업명}' 수업 문의 드려요.\n인원 :\n희망 일자 :", phone: "", sms: "", businessNumber: "",
 };
 const STORAGE_KEY = "penguin-kitchen-site";
 export function loadSiteSettings(): SiteSettings { if (typeof window === "undefined") return defaultSiteSettings; try { const saved = window.localStorage.getItem(STORAGE_KEY); return saved ? { ...defaultSiteSettings, ...JSON.parse(saved) } : defaultSiteSettings; } catch { return defaultSiteSettings; } }
