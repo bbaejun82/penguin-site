@@ -7,6 +7,7 @@ export type ClassItem = {
   tags: ClassSegment[];
   description: string;
   duration: string;
+  completedProduct?: string;
   age: string;
   processes: string[];
   price: string;
