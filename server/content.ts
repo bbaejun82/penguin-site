@@ -121,7 +121,7 @@ export async function readContent() {
     db.select().from(bakeClasses).orderBy(asc(bakeClasses.sortOrder)),
     db.select().from(bakeSiteContent).where(eq(bakeSiteContent.id, 1)).limit(1),
   ]);
-  const classes = classRows.length ? classRows.map((row) => ({ id: row.id, title: row.title, subtitle: row.subtitle ?? "", tags: parseArray(row.tags) as ClassItem["tags"], description: row.description, duration: row.duration, age: row.age, processes: parseArray(row.processes), price: row.price, images: parseArray(row.images), badge: row.badge === "추천" || row.badge === "인기" ? row.badge : undefined })) : defaultClasses;
+  const classes = classRows.length ? classRows.map((row) => ({ id: row.id, title: row.title, subtitle: row.subtitle ?? "", tags: parseArray(row.tags) as ClassItem["tags"], description: row.description, duration: row.duration, age: row.age, processes: parseArray(row.processes).length ? parseArray(row.processes) : (defaultClasses.find((item) => item.id === row.id)?.processes ?? []), price: row.price, images: parseArray(row.images), badge: row.badge === "추천" || row.badge === "인기" ? row.badge : undefined })) : defaultClasses;
   const site = siteRows[0] ? parseObject(siteRows[0].data, defaultSiteSettings) : defaultSiteSettings;
   return { classes, site };
 }
