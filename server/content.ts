@@ -60,7 +60,7 @@ function validateClasses(value: unknown): ClassItem[] {
       title: readText(entry.title, `${index + 1}번째 수업명`, 255, true),
       subtitle: readText(entry.subtitle ?? "", `${index + 1}번째 소제목`, 255),
       tags,
-      description: readText(entry.description, `${index + 1}번째 소개`, 4000, true),
+      description: readText(entry.description, `${index + 1}번째 소개`, 100, true),
       duration: readText(entry.duration, `${index + 1}번째 소요 시간`, 128, true),
       age: readText(entry.age, `${index + 1}번째 권장 연령`, 128, true),
       processes: readProcesses(entry.processes ?? [], `${index + 1}번째 수업`),
