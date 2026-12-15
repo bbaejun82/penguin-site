@@ -14,6 +14,10 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/admin" component={AdminGate} />
+      <Route path="/admin/site" component={AdminGate} />
+      <Route path="/admin/rental" component={AdminGate} />
+      <Route path="/admin/location" component={AdminGate} />
+      <Route path="/admin/classes" component={AdminGate} />
       <Route path="/rental" component={Rental} />
       <Route path="/location" component={Location} />
       <Route path="/404" component={NotFound} />
