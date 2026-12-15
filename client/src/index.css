@@ -837,3 +837,11 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
     height: 76px;
   }
 }
+
+/* Class facts: duration and finished product share a row; process moves below on narrow screens. */
+.class-facts .class-completed-product { display: inline-flex; align-items: center; gap: 5px; }
+@media (max-width: 720px) {
+  .class-facts { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 7px; }
+  .class-facts > span:not(.class-processes) { flex: 0 1 auto; }
+  .class-facts > .class-processes { flex: 0 0 100%; width: 100%; }
+}
