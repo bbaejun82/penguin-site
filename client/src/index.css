@@ -743,3 +743,45 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
     font-size: 14px;
   }
 }
+
+
+/* Stable card inquiry alignment independent of title length and category text. */
+.class-title-row { display: block; width: 100%; min-width: 0; }
+.class-title-row > div:first-child { display: block; width: 100%; min-width: 0; }
+.class-tags {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+}
+.class-category-list { grid-column: 1; min-width: 0; }
+.class-inquiry-top {
+  grid-column: 2;
+  justify-self: end;
+  align-self: center;
+  margin: 0 !important;
+  padding-right: 0 !important;
+  text-align: right;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .class-tags { grid-template-columns: minmax(0, 1fr) max-content; width: 100%; }
+  .class-inquiry-top { justify-self: end; margin: 0 !important; }
+}
+/* Rental duration numerals use a stable sans-serif baseline. */
+.rental-option strong,
+.rental-duration-label {
+  font-family: Arial, "Noto Sans KR", sans-serif !important;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  line-height: 1.2;
+}
+/* Slightly enlarge the brand wordmark to align with the logo's full height. */
+.brand-copy strong { font-size: 21px; line-height: 1.12; }
+.brand-copy small { font-size: 8px; margin-top: 4px; line-height: 1.15; }
+@media (max-width: 720px) {
+  .brand-copy strong { font-size: 20px; }
+  .brand-copy small { font-size: 7.5px; }
+}
