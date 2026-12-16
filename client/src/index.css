@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap");\n@import "tailwindcss";
 @import "tw-animate-css";
 
 :root {
@@ -963,4 +963,122 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 @media (max-width: 720px) {
   .location-live-map { min-height: 0; }
   .naver-map-canvas { height: 340px; min-height: 340px; }
+}
+
+
+/* Rental introduction wraps naturally at spaces; never preserve accidental manual line breaks. */
+.rental-intro p {
+  max-width: none;
+  width: 100%;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+/* Subtitle accent stays centered while its text sits a touch lower. */
+.class-subtitle {
+  position: relative;
+  border-left: 0 !important;
+  padding: 2px 0 0 10px !important;
+  margin-left: 0 !important;
+}
+.class-subtitle::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: #d9b8a4;
+  content: "";
+}
+/* Refined rental cards: four balanced columns on desktop, one per row on phones. */
+.rental-option-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.rental-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 208px;
+  padding: 21px 20px 19px;
+  border: 1px solid #dfd3c7;
+  border-radius: 3px;
+  background: linear-gradient(160deg, #fffdf9 0%, #f7f0e7 100%);
+  box-shadow: 0 5px 16px rgba(74, 52, 37, .045);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.rental-option:hover {
+  transform: translateY(-3px);
+  border-color: #cdb5a4;
+  box-shadow: 0 9px 22px rgba(74, 52, 37, .09);
+}
+.rental-option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 20px;
+  color: var(--terracotta);
+}
+.rental-option-index {
+  color: #b7a69a;
+  font-family: "Gowun Batang", var(--serif);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+.rental-option .rental-duration-label {
+  display: block;
+  min-height: 1.4em;
+  color: var(--ink);
+  font-family: "Gowun Batang", "Noto Serif KR", var(--serif) !important;
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.045em;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+  word-break: keep-all;
+}
+.rental-option-price {
+  display: block;
+  margin-top: 11px;
+  color: var(--terracotta-dark);
+  font-family: "Gowun Batang", "Noto Serif KR", var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.rental-option-description {
+  display: block;
+  margin-top: auto;
+  padding-top: 17px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.rental-option-admin-list { display: flex; flex-direction: column; gap: 13px; margin: 12px 0 18px; }
+.rental-option-admin-row { padding: 16px; border: 1px solid var(--line); border-radius: 7px; background: #fffdf9; }
+.rental-option-admin-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.rental-option-admin-title strong { color: var(--terracotta-dark); font-size: 12px; }
+@media (max-width: 720px) {
+  .rental-option-grid { grid-template-columns: 1fr; gap: 10px; }
+  .rental-option { min-height: 0; padding: 17px 17px 16px; }
+  .rental-option-top { margin-bottom: 10px; }
+  .rental-option-description { margin-top: 8px; padding-top: 0; }
+  .footer-inner { align-items: center !important; flex-direction: row !important; justify-content: space-between; gap: 10px; }
+  .footer-inner .brand-mark { flex: 0 0 auto; min-width: 0; gap: 7px; }
+  .footer-inner .brand-copy strong { font-size: 17px; }
+  .footer-inner .brand-copy small { font-size: 6.5px; }
+  .footer-copy { flex: 1 1 auto; min-width: 0; align-items: flex-end; text-align: right; font-size: 10px; line-height: 1.5; }
+  .footer-copy small { font-size: 8px; }
+}
+@media (max-width: 380px) {
+  .footer-inner .brand-mark { gap: 5px; }
+  .footer-inner .brand-copy strong { font-size: 15px; }
+  .footer-inner .brand-copy small { font-size: 6px; }
+  .footer-copy { font-size: 9px; }
 }
