@@ -1,7 +1,10 @@
 export type RentalEquipment = { name: string; size: string; quantity: string; };
 export type RentalOption = { id: string; label: string; price: string; description: string; };
 
-export function getRentalOptions(site: Partial<SiteSettings> & { rentalDurations?: string[]; rentalOptions?: RentalOption[] }): RentalOption[] {\n  if (Array.isArray(site.rentalOptions) && site.rentalOptions.length) return site.rentalOptions;\n  return (site.rentalDurations ?? ["3시간", "6시간", "종일(자정까지)"]).map((label, index) => ({ id: `rental-${index + 1}`, label, price: "", description: "공간 전체 이용" }));\n}
+export function getRentalOptions(site: Partial<SiteSettings> & { rentalDurations?: string[]; rentalOptions?: RentalOption[] }): RentalOption[] {
+  if (Array.isArray(site.rentalOptions) && site.rentalOptions.length) return site.rentalOptions;
+  return (site.rentalDurations ?? ["3시간", "6시간", "종일(자정까지)"]).map((label, index) => ({ id: `rental-${index + 1}`, label, price: "", description: "공간 전체 이용" }));
+}
 
 export type SiteSettings = {
   brandKo: string;
