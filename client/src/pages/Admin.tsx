@@ -1,7 +1,7 @@
 import { ArrowLeft, GripVertical, ImagePlus, Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
-import { ClassItem, ClassSegment, defaultClasses, loadClasses, newClassId } from "@/data/classes";
+import { ClassItem, ClassSegment, loadClasses, newClassId } from "@/data/classes";
 import { getRentalOptions, loadSiteSettings, RentalEquipment, RentalOption, SiteSettings } from "@/data/site";
 import { fetchContent, saveRemoteClasses, saveRemoteSite, uploadRemoteImage, deleteRemoteImage } from "@/data/remote";
 
@@ -105,9 +105,35 @@ export default function Admin() {
     }
   };
 
-  const removeClass = async (id: string) => { const nextClasses = classes.filter((item) => item.id !== id); try { const content = await saveRemoteClasses(nextClasses); setClasses(content.classes); if (editingId === id) startNew(); } catch (error) { setSavedMessage(error instanceof Error ? error.message : "삭제에 실패했습니다."); } };
+  const removeClass = async (id: string) => {
+    const target = classes.find((item) => item.id === id);
+    if (!target) return;
+    const nextClasses = classes.filter((item) => item.id !== id);
+    const remainingImageUrls = new Set(nextClasses.flatMap((item) => item.images));
+    const imageKeys = [...new Set(target.images
+      .filter((url) => !remainingImageUrls.has(url))
+      .map((url) => url.match(/^\\/media\\/(uploads\\/.+)$/)?.[1])
+      .filter((key): key is string => Boolean(key)))];
+    const photoNotice = imageKeys.length
+      ? `이 수업에 등록된 사진 ${imageKeys.length}장도 R2 저장소에서 함께 삭제됩니다.\\n`
+      : "R2 저장소에서 함께 삭제할 사진은 없습니다.\\n";
+    if (!window.confirm(`‘${target.title}’ 수업을 삭제할까요?\\n${photoNotice}삭제한 수업과 사진은 복구할 수 없습니다.`)) return;
+    try {
+      const content = await saveRemoteClasses(nextClasses);
+      setClasses(content.classes);
+      if (editingId === id) startNew();
+      let deletedCount = 0;
+      let failedCount = 0;
+      for (const key of imageKeys) {
+        try { await deleteRemoteImage(key); deletedCount++; }
+        catch { failedCount++; }
+      }
+      setSavedMessage(`‘${target.title}’ 수업을 삭제했습니다. R2 사진 ${deletedCount}장 삭제 완료.${failedCount ? ` 사진 ${failedCount}장은 삭제하지 못했습니다. 다른 곳에서 사용 중인지 확인해 주세요.` : ""}`);
+    } catch (error) {
+      setSavedMessage(error instanceof Error ? error.message : "수업 삭제에 실패했습니다.");
+    }
+  };
   const reorderClasses = async (targetId: string) => { if (!draggedId || draggedId === targetId) return; const nextClasses = [...classes]; const from = nextClasses.findIndex((item) => item.id === draggedId); const to = nextClasses.findIndex((item) => item.id === targetId); if (from < 0 || to < 0) return; const [moved] = nextClasses.splice(from, 1); nextClasses.splice(to, 0, moved); try { const content = await saveRemoteClasses(nextClasses); setClasses(content.classes); setSavedMessage("표시 순서를 서버에 저장했어요."); } catch (error) { setSavedMessage(error instanceof Error ? error.message : "순서 저장에 실패했습니다."); } setDraggedId(null); };
-  const resetClasses = async () => { if (!window.confirm("샘플 수업으로 되돌릴까요? 현재 서버에 저장된 내용은 사라집니다.")) return; try { const content = await saveRemoteClasses(defaultClasses); setClasses(content.classes); startNew(); setSavedMessage("샘플 수업으로 되돌렸어요."); } catch (error) { setSavedMessage(error instanceof Error ? error.message : "초기화에 실패했습니다."); } };
 
   return <div className="admin-page">
     <header className="admin-header"><div className="page-container admin-header-inner"><a className="admin-back" href="/"><ArrowLeft size={16} /> 메인 메뉴</a><span className="admin-title">ADMIN · CLASS MENU</span><a className="admin-brand" href="/">펭귄키친</a></div></header>
@@ -126,7 +152,7 @@ export default function Admin() {
           <div className="admin-image-field"><div className="admin-image-field-heading"><strong>수업 사진</strong><small>{form.images.split("\n").map((image) => image.trim()).filter(Boolean).length}장 · 권장: 가로 1600 × 세로 1200px 이상 · JPG 또는 WebP</small></div><label className="admin-image-add-button"><ImagePlus size={17} /> 사진 추가<input className="admin-file-input" type="file" accept="image/*" multiple onChange={(event) => { handleImageUpload(event.target.files); event.currentTarget.value = ""; }} /></label>{form.images.split("\n").map((image) => image.trim()).filter(Boolean).length ? <div className="admin-image-grid">{form.images.split("\n").map((image) => image.trim()).filter(Boolean).map((url, index) => <div className="admin-image-preview" key={url + index}><img src={url} alt={`수업 사진 ${index + 1}`} /><button type="button" className="admin-image-remove" onClick={() => removeClassImage(url)}><Trash2 size={15} /> 삭제</button></div>)}</div> : <p className="admin-image-empty">등록된 수업 사진이 없습니다.</p>}{uploadMessage && <small className="upload-message">{uploadMessage}</small>}</div>
           <button className="admin-save" type="submit"><Save size={16} /> {editingId ? "수업 내용 저장" : "수업 추가하기"}</button>{savedMessage && <p className="saved-message">{savedMessage}</p>}
         </form>
-        <section className="admin-list"><div className="admin-list-heading"><div><span>YOUR CLASSES</span><h2>등록된 수업 <em>{classes.length}</em></h2><small className="drag-help">☷ 항목을 드래그해 표시 순서를 바꿀 수 있어요.</small></div><button className="new-class-button" onClick={startNew}><Plus size={16} /> 새 수업</button></div><div className="admin-class-items">{classes.map((item) => <article className={`admin-class-row ${editingId === item.id ? "selected" : ""} ${draggedId === item.id ? "dragging" : ""}`} key={item.id} draggable onDragStart={() => setDraggedId(item.id)} onDragOver={(event) => event.preventDefault()} onDrop={() => reorderClasses(item.id)} onDragEnd={() => setDraggedId(null)}><span className="drag-handle" title="드래그해서 순서 변경"><GripVertical size={16} /></span><div className="admin-class-thumb">{item.images[0] ? <img src={item.images[0]} alt="" /> : <span>NO IMAGE</span>}</div><div className="admin-class-row-copy"><span>{item.tags.join(" · ")}</span><strong>{item.title}</strong><small>{item.duration} · {item.price}</small></div><div className="admin-row-actions"><button onClick={() => startEdit(item)} aria-label={`${item.title} 수정`}><Pencil size={15} /></button><button onClick={() => removeClass(item.id)} aria-label={`${item.title} 삭제`}><Trash2 size={15} /></button></div></article>)}</div><button className="reset-classes" onClick={resetClasses}>샘플 수업으로 되돌리기</button></section>
+        <section className="admin-list"><div className="admin-list-heading"><div><span>YOUR CLASSES</span><h2>등록된 수업 <em>{classes.length}</em></h2><small className="drag-help">☷ 항목을 드래그해 표시 순서를 바꿀 수 있어요.</small></div><button className="new-class-button" onClick={startNew}><Plus size={16} /> 새 수업</button></div><div className="admin-class-items">{classes.map((item) => <article className={`admin-class-row ${editingId === item.id ? "selected" : ""} ${draggedId === item.id ? "dragging" : ""}`} key={item.id} draggable onDragStart={() => setDraggedId(item.id)} onDragOver={(event) => event.preventDefault()} onDrop={() => reorderClasses(item.id)} onDragEnd={() => setDraggedId(null)}><span className="drag-handle" title="드래그해서 순서 변경"><GripVertical size={16} /></span><div className="admin-class-thumb">{item.images[0] ? <img src={item.images[0]} alt="" /> : <span>NO IMAGE</span>}</div><div className="admin-class-row-copy"><span>{item.tags.join(" · ")}</span><strong>{item.title}</strong><small>{item.duration} · {item.price}</small></div><div className="admin-row-actions"><button onClick={() => startEdit(item)} aria-label={`${item.title} 수정`}><Pencil size={15} /></button><button onClick={() => removeClass(item.id)} aria-label={`${item.title} 삭제`}><Trash2 size={15} /></button></div></article>)}</div></section>
       </div>}
     </main>
   </div>;
