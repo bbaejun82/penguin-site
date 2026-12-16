@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap");\n@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap");
+@import "tailwindcss";
 @import "tw-animate-css";
 
 :root {
