@@ -1083,3 +1083,42 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
   .footer-inner .brand-copy small { font-size: 6px; }
   .footer-copy { font-size: 9px; }
 }
+
+
+/* Compact rental option cards while retaining the editorial layout. */
+.rental-option {
+  min-height: 148px;
+  padding: 15px 17px 14px;
+  gap: 3px;
+}
+.rental-option-top { margin-bottom: 8px; }
+.rental-option .rental-duration-label { min-height: 0; line-height: 1.25; }
+.rental-option-price { margin-top: 6px; }
+.rental-option-description { margin-top: 8px; padding-top: 0; line-height: 1.45; }
+
+/* Class detail metadata divider spans exactly the same container width as its photos. */
+.class-detail-heading { width: 100%; max-width: none; }
+.class-detail-heading .class-detail-tags { justify-content: flex-start; margin-bottom: 12px; }
+.class-detail-subtitle {
+  position: relative;
+  margin: 11px 0 0 !important;
+  padding: 2px 0 2px 11px;
+  color: var(--terracotta-dark);
+}
+.class-detail-subtitle::before {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 2px;
+  background: #d9b8a4;
+  content: "";
+}
+.catalog-result-line { align-items: center; gap: 12px; }
+.catalog-count-note { margin-left: auto; color: var(--muted); font-size: 10px; font-weight: 400; text-align: right; }
+.footer-copy { align-items: flex-end; margin-left: auto; text-align: right; }
+.footer-copy span, .footer-copy small { text-align: right; }
+@media (max-width: 720px) {
+  .rental-option { min-height: 0; padding: 15px 16px 13px; }
+  .catalog-result-line { flex-wrap: wrap; }
+  .catalog-count-note { flex: 1 1 100%; margin-left: 0; text-align: left; }
+  .footer-copy { margin-left: 0; }
+}
