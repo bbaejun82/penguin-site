@@ -1176,7 +1176,7 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
   .header-inner { position: relative; }
   .contact-links { gap: 0; }
   .contact-primary-links { gap: 3px; }
-  .phone-sms-group .social-links { position: absolute; top: calc(100% - 13px); left: 50%; z-index: 1001; gap: 8px; transform: translateX(-50%); }
+  .phone-sms-group .social-links { position: absolute; top: calc(38px + 50% - 13px); left: 50%; z-index: 1001; gap: 8px; transform: translateX(-50%); }
   .social-links a { width: 26px; height: 26px; border-color: rgba(221,209,195,.85); background: rgba(255,253,249,.96); }
   .social-links a svg { width: 15px; height: 15px; }
   .naver-blog-mark { width: 15px; height: 15px; font-size: 10px; }
