@@ -1122,3 +1122,41 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
   .catalog-count-note { flex: 1 1 100%; margin-left: 0; text-align: left; }
   .footer-copy { margin-left: 0; }
 }
+
+
+/* Keep the same fixed logo/contact header on class detail pages. */
+.class-detail-page {
+  padding-top: 91px;
+}
+.class-detail-page > .simple-header {
+  position: fixed !important;
+  inset: 0 0 auto 0 !important;
+  width: 100%;
+  height: 91px;
+  z-index: 999 !important;
+  background: rgba(247, 241, 232, .98);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 3px 14px rgba(48, 42, 37, .08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.class-detail-heading { padding-top: 35px; }
+.class-detail-heading .class-detail-tags { margin-bottom: 5px; }
+.class-detail-back {
+  top: 75vh !important;
+  right: max(20px, calc((100vw - 980px) / 2)) !important;
+  bottom: auto !important;
+  transform: translateY(-50%);
+}
+.class-detail-back:hover,
+.class-detail-back:active { transform: translateY(calc(-50% - 1px)); }
+@media (max-width: 720px) {
+  .class-detail-page { padding-top: 76px; }
+  .class-detail-page > .simple-header { height: 76px; }
+  .class-detail-heading { padding-top: 35px; }
+  .class-detail-back {
+    top: 75vh !important;
+    right: 15px !important;
+    bottom: auto !important;
+  }
+}
