@@ -968,12 +968,18 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 
 
 /* Rental introduction wraps naturally at spaces; never preserve accidental manual line breaks. */
+.rental-intro {
+  display: block;
+}
 .rental-intro p {
+  display: block;
   max-width: none;
   width: 100%;
+  margin: 0;
   white-space: normal;
-  word-break: keep-all;
+  word-break: normal;
   overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 /* Subtitle accent stays centered while its text sits a touch lower. */
 .class-subtitle {
