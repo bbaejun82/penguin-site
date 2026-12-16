@@ -112,12 +112,12 @@ export default function Admin() {
     const remainingImageUrls = new Set(nextClasses.flatMap((item) => item.images));
     const imageKeys = [...new Set(target.images
       .filter((url) => !remainingImageUrls.has(url))
-      .map((url) => url.match(/^\\/media\\/(uploads\\/.+)$/)?.[1])
+      .map((url) => url.match(/^\/media\/(uploads\/.+)$/)?.[1])
       .filter((key): key is string => Boolean(key)))];
     const photoNotice = imageKeys.length
-      ? `이 수업에 등록된 사진 ${imageKeys.length}장도 R2 저장소에서 함께 삭제됩니다.\\n`
-      : "R2 저장소에서 함께 삭제할 사진은 없습니다.\\n";
-    if (!window.confirm(`‘${target.title}’ 수업을 삭제할까요?\\n${photoNotice}삭제한 수업과 사진은 복구할 수 없습니다.`)) return;
+      ? `이 수업에 등록된 사진 ${imageKeys.length}장도 R2 저장소에서 함께 삭제됩니다.\n`
+      : "R2 저장소에서 함께 삭제할 사진은 없습니다.\n";
+    if (!window.confirm(`‘${target.title}’ 수업을 삭제할까요?\n${photoNotice}삭제한 수업과 사진은 복구할 수 없습니다.`)) return;
     try {
       const content = await saveRemoteClasses(nextClasses);
       setClasses(content.classes);
