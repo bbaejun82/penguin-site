@@ -1,5 +1,7 @@
 export type RentalEquipment = { name: string; size: string; quantity: string; };
-export type RentalOption = { id: string; label: string; price: string; description: string; };\n\nexport function getRentalOptions(site: Partial<SiteSettings> & { rentalDurations?: string[]; rentalOptions?: RentalOption[] }): RentalOption[] {\n  if (Array.isArray(site.rentalOptions) && site.rentalOptions.length) return site.rentalOptions;\n  return (site.rentalDurations ?? ["3시간", "6시간", "종일(자정까지)"]).map((label, index) => ({ id: `rental-${index + 1}`, label, price: "", description: "공간 전체 이용" }));\n}
+export type RentalOption = { id: string; label: string; price: string; description: string; };
+
+export function getRentalOptions(site: Partial<SiteSettings> & { rentalDurations?: string[]; rentalOptions?: RentalOption[] }): RentalOption[] {\n  if (Array.isArray(site.rentalOptions) && site.rentalOptions.length) return site.rentalOptions;\n  return (site.rentalDurations ?? ["3시간", "6시간", "종일(자정까지)"]).map((label, index) => ({ id: `rental-${index + 1}`, label, price: "", description: "공간 전체 이용" }));\n}
 
 export type SiteSettings = {
   brandKo: string;
@@ -19,7 +21,8 @@ export type SiteSettings = {
   rentalEquipmentIntro: string;
   menuFooterCopy: string;
   rentalFooterCopy: string;
-  rentalDurations: string[];\n  rentalOptions: RentalOption[];
+  rentalDurations: string[];
+  rentalOptions: RentalOption[];
   processes: string[];
   locationEyebrow: string;
   locationVisitEyebrow: string;
