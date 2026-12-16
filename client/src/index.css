@@ -1160,3 +1160,23 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
     bottom: auto !important;
   }
 }
+
+
+/* Social shortcuts: preserve the existing contact row and place social icons beneath it on mobile. */
+.brand-mark { gap: 7px; }
+.brand-logo-image { margin-right: 0; }
+.contact-links { display: inline-flex; align-items: center; gap: 12px; }
+.contact-primary-links { display: inline-flex; align-items: center; gap: 5px; }
+.social-links { display: inline-flex; align-items: center; gap: 10px; }
+.social-links a { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--terracotta-dark); transition: background .2s, color .2s, border-color .2s; }
+.social-links a:hover { border-color: var(--terracotta); background: var(--terracotta); color: #fff; }
+.naver-blog-mark { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 4px; background: #03c75a; color: #fff; font-family: Arial, sans-serif; font-size: 12px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
+@media (max-width: 720px) {
+  .header-inner { position: relative; }
+  .contact-links { gap: 0; }
+  .contact-primary-links { gap: 3px; }
+  .social-links { position: absolute; top: calc(100% + 4px); right: 18px; z-index: 1001; gap: 8px; }
+  .social-links a { width: 26px; height: 26px; border-color: rgba(221,209,195,.85); background: rgba(255,253,249,.96); }
+  .social-links a svg { width: 15px; height: 15px; }
+  .naver-blog-mark { width: 15px; height: 15px; font-size: 10px; }
+}
