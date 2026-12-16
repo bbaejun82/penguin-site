@@ -1118,8 +1118,8 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 .footer-copy span, .footer-copy small { text-align: right; }
 @media (max-width: 720px) {
   .rental-option { min-height: 0; padding: 15px 16px 13px; }
-  .catalog-result-line { flex-wrap: wrap; }
-  .catalog-count-note { flex: 1 1 100%; margin-left: 0; text-align: left; }
+  .catalog-result-line { flex-wrap: nowrap; gap: 8px; }
+  .catalog-count-note { flex: 0 1 auto; margin-left: auto; text-align: right; white-space: nowrap; font-size: 9px; }
   .footer-copy { margin-left: 0; }
 }
 
